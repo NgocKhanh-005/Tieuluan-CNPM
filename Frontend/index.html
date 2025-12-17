@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NK-BeautyCosmetics</title>
+    <meta name="description" content="NK-BeautyCosmetics - Nơi tỏa sáng vẻ đẹp tự nhiên với dòng sản phẩm chăm sóc và trang điểm cao cấp.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora&family=Playfair+Display&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/logo – Đã sửa.png" alt="NK-BeautyCosmetics">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMobile">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="products.html" data-bs-toggle="dropdown">Sản phẩm</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="makeup.html">Trang điểm</a></li>
+                            <li><a class="dropdown-item" href="skincare.html">Chăm sóc da</a></li>
+                            <li><a class="dropdown-item" href="perfume.html">Nước hoa</a></li>
+                            <li><a class="dropdown-item" href="Forman.html">Nam giới</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link " href="service.html">Dịch vụ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Bí quyết làm đẹp</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+
+                <div class="navbar-icon d-flex align-items-center gap-3">
+                    <a href="search.html" class="text-dark"><i class="fa-solid fa-magnifying-glass"></i></a>
+                    <a href="cart.html" class="text-dark position-relative">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none; font-size: 0.6rem;">
+                            0
+                        </span>
+                    </a>
+                    
+                    <div id="user-section" class="d-flex align-items-center gap-2">
+                        <a href="login.html" id="login-btn" class="text-dark" title="Đăng nhập">
+                            <i class="fa-solid fa-user"></i>
+                        </a>
+                        
+                        <span id="user-name" class="fw-bold small text-primary" style="display: none; cursor: pointer;"></span>
+                        <a href="#" id="logout-btn" class="text-danger small" style="display: none;" title="Đăng xuất">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-end" id="menuMobile">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">NK-BeautyCosmetics</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body">
+            <ul class="list-unstyled">
+                <li><a href="index.html" class="d-block py-2">Trang chủ</a></li>
+                <li><a href="about.html" class="d-block py-2">Giới thiệu</a></li>
+
+                <li class="py-2">
+                    <a href="products.html" class="d-block">Sản phẩm</a>
+                    <ul class="submenu list-unstyled ps-3">
+                        <li><a href="makeup.html" class="d-block py-1">Trang điểm</a></li>
+                        <li><a href="skincare.html" class="d-block py-1">Chăm sóc da</a></li>
+                        <li><a href="perfume.html" class="d-block py-1">Nước hoa</a></li>
+                        <li><a href="Forman.html" class="d-block py-1">Nam giới</a></li>
+                    </ul>
+                </li>
+                <li><a href="service.html" class="d-block py-2" >Dịch vụ</a></li>
+                <li><a href="blog.html" class="d-block py-2">Bí quyết làm đẹp</a></li>
+                <li><a href="contact.html" class="d-block py-2">Liên hệ</a></li>
+            </ul>
+
+            <hr>
+            <div class="infor">
+                <h6><i class="fa-solid fa-location-dot"></i> 1/181 Hàn Mặc Tử, Vĩ Dạ, Tp.Huế</h6>
+                <h6><i class="fa-solid fa-envelope"></i> nkbeauty@gmail.com</h6>
+                <h6><i class="fa-solid fa-phone"></i> 0393.119.117 </h6>
+            </div>
+
+            <div class="social mt-3 d-flex gap-2">
+                <a href="#" class="btn btn-outline-secondary"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="btn btn-outline-secondary"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="btn btn-outline-secondary"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+
+            <p class="mt-3 text-muted small text-center">© 2025 NK Beauty Cosmetics | All rights reserved.</p>
+        </div>
+    </div>
+
+    <div class="swiper slide">  
+        <div class="swiper-wrapper">
+
+            <div class="swiper-slide item">
+                <div class="img">
+                    <img src="assets/Phấn phủ Giordani Gold Serum Infused Pressed Powder.png" alt="Bộ sưu tập trang điểm" loading="lazy" />
+                </div>
+                <div class="s_content"> 
+                    <h3 class="h5">Khám phá vẻ đẹp tự nhiên</h3>
+                    <h2>Sắc Xuân 2025</h2>
+                    <p>Tự tin tỏa sáng với những tông màu thời thượng, phù hợp cho mọi phong cách.</p>
+                    <a href="makeup.html" class="btn btn-primary">MUA NGAY</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide item">
+                <div class="img">
+                    <img src="assets/Serum dưỡng ẩm sâu Novage+ Proceuticals 24h Intense Hydration Power Drops.png" alt="Chăm sóc da" loading="lazy" />
+                </div>
+                <div class="s_content">
+                    <h3 class="h5">Làn da khỏe đẹp mỗi ngày</h3>
+                    <h2>CHĂM SÓC DA TỪ THIÊN NHIÊN</h2>
+                    <p>Dưỡng ẩm, làm sáng và phục hồi da với dòng sản phẩm organic cao cấp.</p>
+                    <a href="skincare.html" class="btn btn-primary">KHÁM PHÁ</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide item">
+                <div class="img">
+                    <img src="assets/Nước hoa nữ Amber Elixir Eau de Parfum.png" alt="Nước hoa" loading="lazy" />
+                </div>
+                <div class="s_content">
+                    <h3 class="h5">Mùi hương nói lên phong cách</h3>
+                    <h2>BỘ SƯU TẬP NƯỚC HOA 2025</h2>
+                    <p>Đắm chìm trong hương thơm tinh tế, lưu giữ mọi khoảnh khắc đáng nhớ.</p>
+                    <a href="perfume.html" class="btn btn-primary">XEM THÊM</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide item">
+                <div class="img">
+                    <img src="assets/Nam/Gel dưỡng ẩm North For Men Subzero 2-in-1 Moisturising Gel.png" alt="Phụ kiện làm đẹp" loading="lazy" />
+                </div>
+                <div class="s_content">
+                    <h3 class="h5">Tỏa sáng mọi lúc mọi nơi</h3>
+                    <h2>GEL DƯỠNG ẨM HOT TREND DÀNH CHO NAM GIỚI</h2>
+                    <p>Bí quyết để luôn tự tin với vẻ ngoài hoàn hảo.</p>
+                    <a href="Forman.html" class="btn btn-primary">MUA NGAY</a>
+                </div>
+            </div>
+
+        </div> 
+        
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+    <div class="about">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+                    <div class="left">
+                        <img src="assets/logo – Đã sửa.png" alt="Logo thương hiệu Beauty" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+                    <div class="right">
+                        <h2>GIỚI THIỆU</h2>
+
+                        <p>
+                            NK-BeautyCosmetics là cửa hàng mỹ phẩm chính hãng mang đến trải nghiệm làm đẹp toàn diện – từ chăm sóc da, trang điểm đến nước hoa cao cấp.
+                        </p>
+                        <p>
+                            Chúng tôi tự hào cung cấp những sản phẩm được tuyển chọn kỹ lưỡng từ các thương hiệu uy tín hàng đầu, đảm bảo chất lượng – an toàn – hiệu quả cho mọi làn da.
+                        </p>
+                        <p>
+                            Với NK-BeautyCosmetics, mỗi sản phẩm không chỉ tôn vinh vẻ đẹp tự nhiên mà còn là lời gửi gắm yêu thương, giúp bạn luôn tự tin và rạng rỡ trong từng khoảnh khắc 💖.
+                        </p>
+                        <a href="about.html" class="btn btn-primary">XEM THÊM</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="advantage">
+        <div class="container">
+            <h2>ĐIỀU NỔI BẬT</h2>
+            <p>Shop NK-BeautyCosmetics luôn đồng hành cùng bạn trên hành trình tỏa sáng, 
+                mang đến những sản phẩm làm đẹp chính hãng, chất lượng cao và dịch vụ chăm sóc tận tâm.
+                Chúng tôi tin rằng mỗi vẻ đẹp đều xứng đáng được nâng niu 💖
+            </p>
+
+
+            <div class="row">
+                <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="icon">
+                        <img src="assets/chatluongdambao.png" alt="Chất lượng đảm bảo">
+                        <h5>CHẤT LƯỢNG ĐẢM BẢO</h5>
+                        <p>Sản phẩm được nhập chính hãng 100%, kiểm định rõ ràng và an toàn cho mọi loại da.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="icon">
+                        <img src="assets/giao hàng.png" alt="Giao hàng nhanh chóng">
+                        <h5>GIAO HÀNG NHANH CHÓNG</h5>
+                        <p>Giao hàng toàn quốc chỉ từ 1-3 ngày, hỗ trợ đổi trả miễn phí nếu sản phẩm bị lỗi.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="icon">
+                        <img src="assets/tuvan.png" alt="Hỗ trợ tận tâm">
+                        <h5>HỖ TRỢ TẬN TÂM</h5>
+                        <p>Đội ngũ tư vấn viên chuyên nghiệp luôn sẵn sàng giúp bạn chọn sản phẩm phù hợp nhất.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="icon">
+                        <img src="assets/uudaihapdan.png" alt="Ưu đãi hấp dẫn">
+                        <h5>ƯU ĐÃI HẤP DẪN</h5>
+                        <p>Thường xuyên có chương trình giảm giá, tặng quà cho khách hàng thân thiết.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="products-detail">
+        <div class="container">
+            <div class="headline">
+                <h2>DANH MỤC SẢN PHẨM</h2>
+                <p>Khám phá bộ sưu tập mỹ phẩm chính hãng giúp bạn tự tin tỏa sáng mỗi ngày.
+                    Từ skincare, makeup đến nước hoa — tất cả đều có tại Beauty!</p>
+            </div>
+<!--  -->
+            <ul class="nav nav-pills justify-content-center" id="pills-tab" role="tablist"> 
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" id="pills-all-tab" data-bs-toggle="pill" href="#pills-all" role="tab" aria-controls="pills-all" aria-selected="true">Tất cả sản phẩm</a> 
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="pills-skincare-tab" data-bs-toggle="pill" href="#pills-skincare" role="tab" aria-controls="pills-skincare" aria-selected="false">Chăm sóc da</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="pills-makeup-tab" data-bs-toggle="pill" href="#pills-makeup" role="tab" aria-controls="pills-makeup" aria-selected="false">Trang điểm</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="pills-haircare-tab" data-bs-toggle="pill" href="#pills-haircare" role="tab" aria-controls="pills-haircare" aria-selected="false">Chăm sóc tóc</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="pills-perfume-tab" data-bs-toggle="pill" href="#pills-perfume" role="tab" aria-controls="pills-perfume" aria-selected="false">Nước hoa nam & nữ</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="pills-men-tab" data-bs-toggle="pill" href="#pills-men" role="tab" aria-controls="pills-men" aria-selected="false">Nam giới</a>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="pills-tabContent">
+
+                <div class="tab-pane fade show active" id="pills-all" role="tabpanel" aria-labelledby="pills-all-tab">
+                    <div class="container my-4">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Dưỡng da/Bơ rửa mặt & tẩy trang WAUNT Level Up Butter Cleanser.png" alt="Bơ rửa mặt & tẩy trang WAUNT Level Up Butter Cleanser" loading="lazy" class="card-img-top">
+                                        <div class="sale">-15%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Chăm sóc da</p>
+                                       <h4 class="h6">Bơ rửa mặt & tẩy trang WAUNT Level Up Butter Cleanser</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star-half-stroke"></i>
+                                        </div>
+                                        <div class="price">450.000₫ <span>530.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Dưỡng da/Gel dưỡng ẩm North For Men Subzero 2-in-1 Moisturising Gel.png" alt="Gel dưỡng ẩm North For Men Subzero 2-in-1 Moisturising Gel" loading="lazy" class="card-img-top">
+                                        <div class="sale">-10%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Chăm sóc da</p>
+                                        <h4 class="h6">Gel dưỡng ẩm North For Men Subzero 2-in-1 Moisturising Gel</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">380.000₫ <span>420.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Dưỡng da/Gel rửa mặt & cạo râu North For Men Sensitive Protect Shaving & Cleansing Gel.png" alt="Gel rửa mặt & cạo râu North For Men Sensitive Protect Shaving & Cleansing Gel" loading="lazy" class="card-img-top">
+                                        <div class="sale">-20%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Sữa rửa mặt</p>
+                                        <h4 class="h6">Gel rửa mặt & cạo râu North For Men Sensitive Protect Shaving & Cleansing Gel</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">210.000₫ <span>260.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Dưỡng da/Kem chống nắng dưỡng da NOVAGE+ ProCeuticals Ultra Light UV-Age Day Shield + SPF 50.png" alt="Kem chống nắng dưỡng da" loading="lazy" class="card-img-top">
+                                        <div class="sale">-25%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Kem chống nắng</p>
+                                        <h4 class="h6">Kem chống nắng dưỡng da NOVAGE+ ProCeuticals</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="price">90.000₫ <span>120.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="container my-4">
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Son lì The One Colour Unlimited Matte Lipstick.png" alt="Son lì The One Colour Unlimited Matte Lipstick" loading="lazy" class="card-img-top">
+                                        <div class="sale">-20%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Son môi</p>
+                                        <h4 class="h6">Son lì The One Colour Unlimited Matte Lipstick</h4>
+                                        <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+                                        <div class="price">320.000₫ <span>400.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                                           
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Nam/Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam.png" alt="Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam" loading="lazy" class="card-img-top">
+                                        <div class="sale">-25%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Nam giới</p>
+                                        <h4 class="h6">Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">600.000₫ <span>800.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Nam/Dầu gội ngăn ngừa vảy gàu DUOLOGI Anti-Flake Purifying Shampoo.png" alt="Dầu gội ngăn ngừa vảy gàu DUOLOGI Anti-Flake Purifying Shampoo" loading="lazy" class="card-img-top">
+                                        <div class="sale">-25%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Nam giới</p>
+                                        <h4 class="h6">Dầu gội ngăn ngừa vảy gàu DUOLOGI Anti-Flake Purifying Shampoo</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">600.000₫ <span>800.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Bút kẻ mắt nước The One Eyeliner Stylo Waterproof.png" alt="Bút kẻ mắt nước The One Eyeliner Stylo Waterproof" loading="lazy" class="card-img-top">
+                                        <div class="sale">-10%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Bút kẻ mắt</p>
+                                        <h4 class="h6">Bút kẻ mắt nước The One Eyeliner Stylo Waterproof</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">220.000₫ <span>250.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection.png" alt="Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection" loading="lazy" class="card-img-top">
+                                        <div class="sale">-20%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Kem nền</p>
+                                        <h4 class="h6">Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="price">720.000₫ <span>900.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Phấn phủ Giordani Gold Serum Infused Pressed Powder.png" alt="Phấn phủ Giordani Gold Serum Infused Pressed Powder" loading="lazy" class="card-img-top">
+                                        <div class="sale">-15%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Phấn phủ</p>
+                                        <h4 class="h6">Phấn phủ Giordani Gold Serum Infused Pressed Powder</h4>
+                                        <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="price">680.000₫ <span>800.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Cọ trang điểm chân mày 2 đầu The One Dual Eyebrow Brush.png" alt="Cọ trang điểm chân mày 2 đầu The One Dual Eyebrow Brush" loading="lazy" class="card-img-top">
+                                        <div class="sale">-20%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Cọ trang điểm</p>
+                                        <h4 class="h6">Cọ trang điểm chân mày 2 đầu The One Dual Eyebrow Brush</h4>
+                                        <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="price">380.000₫ <span>480.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Kem che khuyết điểm cân bằng độ ẩm The One Everlasting Sync.png" alt="Kem che khuyết điểm cân bằng độ ẩm The One Everlasting Sync.png" loading="lazy" class="card-img-top">
+                                        <div class="sale">-25%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Che khuyết điểm</p>
+                                        <h4 class="h6">Kem che khuyết điểm cân bằng độ ẩm The One Everlasting Sync.png</h4>
+                                        <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">560.000₫ <span>750.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Dầu gội giữ màu tóc nhuộm DUOLOGI Colour Protect Shampoo.png" alt="Dầu gội giữ màu tóc nhuộm DUOLOGI Colour Protect Shampoo" loading="lazy" class="card-img-top">
+                                        <div class="sale">-30%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Chăm sóc tóc</p>
+                                        <h4 class="h6">Dầu gội giữ màu tóc nhuộm DUOLOGI Colour Protect Shampoo</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star-half-stroke"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">210.000₫ <span>300.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Nước hoa nam Eclat Homme Eau de Toilette.png" alt="Nước hoa nam Eclat Homme Eau de Toilette" loading="lazy" class="card-img-top">
+                                        <div class="sale">-25%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Nước hoa</p>
+                                        <h4 class="h6">Nước hoa nam Eclat Homme Eau de Toilette</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">600.000₫ <span>800.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="pills-skincare" role="tabpanel" aria-labelledby="pills-skincare-tab">
+                    <div class="container my-4">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <div class="card product-card d-flex flex-row h-100">
+                                    <div class="thumb position-relative" style="max-width: 50%;">
+                                        <img src="assets/Dưỡng da/Bơ rửa mặt & tẩy trang WAUNT Level Up Butter Cleanser.png" alt="Bơ rửa mặt & tẩy trang WAUNT Level Up Butter Cleanser" loading="lazy" class="card-img-top h-100 object-fit-cover">
+                                        <div class="sale">-15%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Chăm sóc da</p>
+                                        <h4>Bơ rửa mặt & tẩy trang WAUNT Level Up Butter Cleanser</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star-half-stroke"></i>
+                                        </div>
+                                        <div class="price">450.000₫ <span>530.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Dưỡng da/Gel dưỡng ẩm North For Men Subzero 2-in-1 Moisturising Gel.png" alt="Gel dưỡng ẩm North For Men Subzero 2-in-1 Moisturising Gel" loading="lazy" class="card-img-top">
+                                        <div class="sale">-10%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Chăm sóc da</p>
+                                        <h4 class="h6">Gel dưỡng ẩm North For Men Subzero 2-in-1 Moisturising Gel</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">380.000₫ <span>420.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Dưỡng da/Gel rửa mặt & cạo râu North For Men Sensitive Protect Shaving & Cleansing Gel.png" alt="Gel rửa mặt & cạo râu North For Men Sensitive Protect Shaving & Cleansing Gel" loading="lazy" class="card-img-top">
+                                        <div class="sale">-20%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Sữa rửa mặt</p>
+                                        <h4 class="h6">Gel rửa mặt & cạo râu North For Men Sensitive Protect Shaving & Cleansing Gel</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">210.000₫ <span>260.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Dưỡng da/Kem chống nắng dưỡng da NOVAGE+ ProCeuticals Ultra Light UV-Age Day Shield + SPF 50.png" alt="Gel rửa mặt & cạo râu North For Men Sensitive Protect Shaving & Cleansing Gel" loading="lazy" class="card-img-top">
+                                        <div class="sale">-25%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Kem chống nắng</p>
+                                        <h4 class="h6">Gel rửa mặt & cạo râu North For Men Sensitive Protect Shaving & Cleansing Gel</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="price">90.000₫ <span>120.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="pills-makeup" role="tabpanel" aria-labelledby="pills-makeup-tab">
+                    <div class="container my-4">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Bút kẻ mắt nước The One Eyeliner Stylo Waterproof.png" alt="Bút kẻ mắt nước The One Eyeliner Stylo Waterproof" loading="lazy" class="card-img-top">
+                                        <div class="sale">-10%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Bút kẻ mắt</p>
+                                        <h4 class="h6">Bút kẻ mắt nước The One Eyeliner Stylo Waterproof</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">220.000₫ <span>250.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection.png" alt="Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection" loading="lazy" class="card-img-top">
+                                        <div class="sale">-20%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Kem nền</p>
+                                        <h4 class="h6">Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="price">720.000₫ <span>900.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Son lì The One Colour Unlimited Matte Lipstick.png" alt="Son lì The One Colour Unlimited Matte Lipstick" loading="lazy" class="card-img-top">
+                                        <div class="sale">-20%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Son</p>
+                                        <h4 class="h6">Son lì The One Colour Unlimited Matte Lipstick</h4>
+                                        <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="price">420.000₫ <span>520.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Phấn phủ Giordani Gold Serum Infused Pressed Powder.png" alt="Phấn phủ Giordani Gold Serum Infused Pressed Powder" loading="lazy" class="card-img-top">
+                                        <div class="sale">-15%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Phấn phủ</p>
+                                        <h4 class="h6">Phấn phủ Giordani Gold Serum Infused Pressed Powder</h4>
+                                        <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="price">680.000₫ <span>800.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Cọ trang điểm chân mày 2 đầu The One Dual Eyebrow Brush.png" alt="Cọ trang điểm chân mày 2 đầu The One Dual Eyebrow Brush" loading="lazy" class="card-img-top">
+                                        <div class="sale">-20%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Cọ trang điểm</p>
+                                        <h4 class="h6">Cọ trang điểm chân mày 2 đầu The One Dual Eyebrow Brush</h4>
+                                        <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="price">380.000₫ <span>480.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Kem che khuyết điểm cân bằng độ ẩm The One Everlasting Sync.png" alt="Kem che khuyết điểm cân bằng độ ẩm The One Everlasting Sync.png" loading="lazy" class="card-img-top">
+                                        <div class="sale">-25%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Che khuyết điểm</p>
+                                        <h4 class="h6">Kem che khuyết điểm cân bằng độ ẩm The One Everlasting Sync.png</h4>
+                                        <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">560.000₫ <span>750.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="pills-haircare" role="tabpanel" aria-labelledby="pills-haircare-tab">
+                    <div class="container my-4">
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Dầu gội giữ màu tóc nhuộm DUOLOGI Colour Protect Shampoo.png" alt="Dầu gội giữ màu tóc nhuộm DUOLOGI Colour Protect Shampoo" loading="lazy" class="card-img-top">
+                                        <div class="sale">-30%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Chăm sóc tóc</p>
+                                        <h4 class="h6">Dầu gội giữ màu tóc nhuộm DUOLOGI Colour Protect Shampoo</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star-half-stroke"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">210.000₫ <span>300.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12"><p class="text-center text-muted">Đang cập nhật thêm sản phẩm chăm sóc tóc...</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="pills-perfume" role="tabpanel" aria-labelledby="pills-perfume-tab">
+                    <div class="container my-4">
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="card product-card h-100">
+                                    <div class="thumb position-relative">
+                                        <img src="assets/Nước hoa nam Eclat Homme Eau de Toilette.png" alt="Nước hoa nam Eclat Homme Eau de Toilette" loading="lazy" class="card-img-top">
+                                        <div class="sale">-25%</div>
+                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                    </div>
+                                    <div class="content p-3">
+                                        <p class="category">Nước hoa</p>
+                                        <h4 class="h6">Nước hoa nam Eclat Homme Eau de Toilette</h4>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <div class="price">600.000₫ <span>800.000₫</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12"><p class="text-center text-muted">Đang cập nhật thêm sản phẩm nước hoa...</p></div>
+                        </div>
+                    </div>
+                </div>
+
+
+<!--  -->
+                <div class="tab-pane fade" id="pills-men" role="tabpanel" aria-labelledby="pills-men-tab">
+                                    <div class="container my-4">
+                                        <div class="row g-3">
+                                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                                <div class="card product-card h-100">
+                                                    <div class="thumb position-relative">
+                                                        <img src="assets/Nam/Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam.png" alt="Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam" loading="lazy" class="card-img-top">
+                                                        <div class="sale">-25%</div>
+                                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                                    </div>
+                                                    <div class="content p-3">
+                                                        <p class="category">Nam giới</p>
+                                                        <h4 class="h6">Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam</h4>
+                                                        <div class="rating">
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-regular fa-star"></i>
+                                                            <i class="fa-regular fa-star"></i>
+                                                        </div>
+                                                        <div class="price">600.000₫ <span>800.000₫</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                                <div class="card product-card h-100">
+                                                    <div class="thumb position-relative">
+                                                        <img src="assets/Nam/Dầu gội ngăn ngừa vảy gàu DUOLOGI Anti-Flake Purifying Shampoo.png" alt="Dầu gội ngăn ngừa vảy gàu DUOLOGI Anti-Flake Purifying Shampoo" loading="lazy" class="card-img-top">
+                                                        <div class="sale">-25%</div>
+                                                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                                                    </div>
+                                                    <div class="content p-3">
+                                                        <p class="category">Nam giới</p>
+                                                        <h4 class="h6">Dầu gội ngăn ngừa vảy gàu DUOLOGI Anti-Flake Purifying Shampoo</h4>
+                                                        <div class="rating">
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-regular fa-star"></i>
+                                                            <i class="fa-regular fa-star"></i>
+                                                        </div>
+                                                        <div class="price">600.000₫ <span>800.000₫</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12"><p class="text-center text-muted">Đang cập nhật thêm sản phẩm dành cho nam giới...</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                <!--  -->
+                            </div>
+                        </div>
+                    </div>
+
+    <div class="product-highlight">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+                    <div class="content">
+                        <h2>SẢN PHẨM NỔI BẬT</h2>
+                        <p>Bạn đang tìm một sản phẩm vừa giúp làn da tươi tắn, vừa đảm bảo an toàn tuyệt đối?
+                            <br> Bộ sưu tập mỹ phẩm cao cấp của <b>Beauty Cosmetics</b> chính là lựa chọn hoàn hảo dành cho bạn.
+                        </p>
+                        <div class="img">
+                            <img src="assets/Novage+/Quy trình chăm sóc da mụn + ngăn ngừa lão hóa NOVAGE+ Blemish + Age Defy Routine Light.png" alt="Sản phẩm nổi bật" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+                    <div class="price">
+                        <div class="combo">
+                            <div class="content d-flex justify-content-between">
+                                <h4>Combo dưỡng da chuyên sâu:</h4>
+                                <h4>599.000đ</h4>
+                            </div>
+                            <p>Gồm sữa rửa mặt, toner, serum và kem dưỡng – mang lại làn da mềm mịn, sáng khỏe chỉ sau 7 ngày sử dụng.</p>
+                        </div>
+
+                        <div class="combo">
+                            <div class="content d-flex justify-content-between">
+                                <h4>Set trang điểm tự nhiên:</h4>
+                                <h4>899.000đ</h4>
+                            </div>
+                            <p>Gồm kem nền, phấn phủ, son và mascara – giúp bạn tự tin với vẻ đẹp tự nhiên và rạng rỡ suốt cả ngày.</p>
+                        </div>
+
+                        <a href="#" class="btn btn-primary">MUA NGAY</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="best-products">
+        <div class="container">
+            <div class="content">
+                <h2>SẢN PHẨM BÁN CHẠY NHẤT</h2>
+                <p>Top sản phẩm được yêu thích và đánh giá cao nhất trong năm nay 💕</p>
+            </div>
+
+            <div class="row g-3">
+
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card product-card h-100">
+                    <div class="thumb position-relative">
+                        <img src="assets/Duologi/Dầu gội ngăn ngừa gãy rụng DUOLOGI Fall Resist Shampoo.png" alt="Dầu gội ngăn ngừa gãy rụng DUOLOGI Fall Resist Shampoo" class="card-img-top" style="object-fit: contain; height: 300px; background: #f7f7f7;">
+                    </div>
+                    <div class="content p-3 text-center">
+                        <h4 class="h6">Dầu gội ngăn ngừa gãy rụng DUOLOGI Fall Resist Shampoo</h4>
+                        <a href="#" class="btn btn-primary mt-2">MUA NGAY</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card product-card h-100">
+                    <div class="thumb position-relative">
+                        <img src="assets/Bút kẻ mắt nước The One Eyeliner Stylo Waterproof.png" alt="Bút kẻ mắt" class="card-img-top" style="object-fit: contain; height: 300px; background: #f7f7f7;">
+                    </div>
+                    <div class="content p-3 text-center">
+                        <h4 class="h6">Bút kẻ mắt nước The One</h4>
+                        <a href="#" class="btn btn-primary mt-2">MUA NGAY</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card product-card h-100">
+                     <div class="thumb position-relative">
+                        <img src="assets/Cọ tán kem nền The One Foundation Brush.png" alt="Cọ tán kem nền" class="card-img-top" style="object-fit: contain; height: 300px; background: #f7f7f7;">
+                    </div>
+                    <div class="content p-3 text-center">
+                        <h4 class="h6">Cọ tán kem nền The One</h4>
+                        <a href="#" class="btn btn-primary mt-2">MUA NGAY</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-3">
+                 <div class="card product-card h-100">
+                     <div class="thumb position-relative">
+                        <img src="assets/Bơ rửa mặt & tẩy trang WAUNT Level Up Butter Cleanser.png" alt="Bơ rửa mặt" class="card-img-top" style="object-fit: contain; height: 300px; background: #f7f7f7;">
+                    </div>
+                    <div class="content p-3 text-center">
+                        <h4 class="h6">Bơ rửa mặt WAUNT</h4>
+                        <a href="#" class="btn btn-primary mt-2">MUA NGAY</a>
+                    </div>
+                </div>
+            </div>
+            
+             </div>
+        </div>
+    </div>
+    <div class="feedback">
+        <div class="container">
+            <h2>CẢM NHẬN TỪ KHÁCH HÀNG</h2>
+            <div class="slide-inner">
+                <div class="slide-item">
+                    <img src="assets/guest1.png" alt="Khách hàng 1">
+                    <h6>
+                        “Mình đã dùng son lì của shop và cực kỳ ưng! Màu lên chuẩn, giữ lâu, không khô môi.
+                        Từ giờ chắc chỉ mua mỹ phẩm ở đây luôn thôi 💋.”
+                    </h6>
+                    <p>Ngọc Trâm</p>
+                </div>
+
+                <div class="slide-item">
+                    <img src="assets/guest2.png" alt="Khách hàng 2">
+                    <h6>
+                        “Kem dưỡng trắng ở đây dùng siêu thích, da mịn hơn hẳn sau vài ngày.
+                        Giao hàng nhanh, đóng gói cực kỳ cẩn thận. Vote 10/10 nha 💖.”
+                    </h6>
+                    <p>Khánh My</p>
+                </div>
+
+                <div class="slide-item">
+                    <img src="assets/guest3.png" alt="Khách hàng 3">
+                    <h6>
+                        “Lần đầu mua serum của shop mà cực kỳ bất ngờ, chất lượng không khác gì hàng high-end.
+                        Giá lại mềm nữa, chắc chắn sẽ ủng hộ dài dài 🫶.”
+                    </h6>
+                    <p>Thu Hằng</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="trademark">
+        <div class="container">
+            <div class="slide-inner">
+               
+                <div class="slide-item">
+                    <div class="col">
+                        <img src="assets/eclat.png" alt="Thương hiệu Eclat">
+                    </div>
+                </div>
+
+                
+                <div class="slide-item">
+                    <div class="col">
+                        <img src="assets/luv.png" alt="Thương hiệu Love Nature">
+                    </div>
+                </div>
+
+                <div class="slide-item">
+                    <div class="col">
+                        <img src="assets/milk &.png" alt="Thương hiệu Milk & Honey Gold">
+                    </div>
+                </div>
+
+                <div class="slide-item">    
+                    <div class="col">
+                        <img src="assets/north.png" alt="Thương hiệu North for Men">
+                    </div>
+                </div>
+
+
+                <div class="slide-item">
+                    <div class="col">
+                        <img src="assets/gieodani.png" alt="Thương hiệu Giordani Gold">
+                    </div>
+                </div>
+
+                <div class="slide-item">
+                    <div class="col">
+                        <img src="assets/waunt.png" alt="Thương hiệu Waunt">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <div class="logo">
+                <img src="assets/logo – Đã sửa.png" alt="Beauty Cosmetics">
+            </div>
+
+            <div class="menu">
+                <ul class="d-flex">
+                    <li><a href="index.html">TRANG CHỦ</a></li>
+                    <li><a href="about.html">GIỚI THIỆU</a></li>
+                    <li><a href="service.html">DỊCH VỤ</a></li>
+                    <li><a href="blog.html">KINH NGHIỆM</a></li>
+                    <li><a href="contact.html">LIÊN HỆ</a></li>
+                </ul>
+            </div>
+
+            <div class="social">
+                <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+
+            <div class="contact">
+                <p>📍 Địa chỉ: 1/181 Hàn mặc Tử, Vĩ Dạ, Tp.Huế</p>
+                <p>📞 Hotline: 0393.119.117</p>
+                <p>✉ Email: nkbeauty@gmail.com</p>
+            </div>
+
+            <div class="footline">
+                <p>© 2025 Beauty Cosmetics | All rights reserved.</p>
+            </div>
+        </div>
+
+        <div class="backtop" onclick="backtop()"><i class="fa-solid fa-arrow-up-long"></i></div>
+    </div>
+   
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+<script src="https://web.cmbliss.com/webtools/hotline/js/hotline.js"></script>
+
+
+
+
+    <script src="js/home.js"></script>
+    <script src="js/style.js"></script>
+</body>
+</html>
