@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập - NK-BeautyCosmetics</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lora&family=Playfair+Display&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" />
+    
+    <link rel="stylesheet" href="css/style.css" />
+    
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/logo – Đã sửa.png" alt="NK-BeautyCosmetics">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMobile">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="products.html" data-bs-toggle="dropdown">Sản phẩm</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="makeup.html">Trang điểm</a></li>
+                            <li><a class="dropdown-item" href="skincare.html">Chăm sóc da</a></li>
+                            <li><a class="dropdown-item" href="perfume.html">Nước hoa</a></li>
+                            <li><a class="dropdown-item" href="Forman.html">Nam giới</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link " href="service.html">Dịch vụ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Bí quyết làm đẹp</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+                <div class="navbar-icon d-flex align-items-center gap-3">
+                    <a href="search.html" class="text-dark"><i class="fa-solid fa-magnifying-glass"></i></a>
+                    <a href="cart.html" class="text-dark"><i class="fa-solid fa-cart-shopping"></i></a>
+                    <a href="login.html" class="text-dark active"><i class="fa-solid fa-user"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="auth-wrapper">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-5">
+                    <div class="card auth-card p-4">
+                        <div class="auth-header">
+                            <h3>CHÀO MỪNG TRỞ LẠI</h3>
+                            <p class="text-muted small">Vui lòng đăng nhập để tiếp tục</p>
+                        </div>
+
+                        <nav>
+                            <div class="nav nav-auth nav-tabs d-flex" id="nav-tab" role="tablist">
+                                <button class="nav-link active" id="nav-user-tab" data-bs-toggle="tab" data-bs-target="#nav-user" type="button" role="tab">Khách hàng</button>
+                                <button class="nav-link" id="nav-admin-tab" data-bs-toggle="tab" data-bs-target="#nav-admin" type="button" role="tab">Quản trị viên</button>
+                            </div>
+                        </nav>
+
+                        <div class="tab-content" id="nav-tabContent">
+                            <div class="tab-pane fade show active" id="nav-user" role="tabpanel">
+                                <form id="loginForm">
+                                     <div class="form-floating mb-3">
+                                        <input type="email" class="form-control" id="userEmail" placeholder="name@example.com" required>
+                                        <label for="userEmail">Email hoặc số điện thoại</label>
+                                    </div>
+                                    <div class="form-floating mb-3 position-relative">
+                                        <input type="password" class="form-control" id="userPassword" placeholder="Password" required>
+                                        <label for="userPassword">Mật khẩu</label>
+                                        <span class="position-absolute top-50 end-0 translate-middle-y me-3 cursor-pointer" onclick="togglePassword('userPassword')">
+                                            <i class="fa-regular fa-eye text-muted"></i>
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                                            <label class="form-check-label small text-muted" for="rememberMe">Ghi nhớ đăng nhập</label>
+                                        </div>
+                                        <a href="forgot-password.html" class="text-decoration-none small text-muted">Quên mật khẩu?</a>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100 py-2 fs-6">ĐĂNG NHẬP NGAY</button>
+                                </form>
+                                <div class="text-center mt-4">
+                                    <p class="small text-muted mb-3">Hoặc đăng nhập nhanh bằng</p>
+                                    <div class="social-login gap-3 d-flex justify-content-center">
+                                        <a href="javascript:void(0);" onclick="loginSocial('Facebook')" class="btn btn-social btn-fb">
+                                            <i class="fa-brands fa-facebook-f"></i>
+                                        </a>
+                                        
+                                        <a href="javascript:void(0);" onclick="loginSocial('Google')" class="btn btn-social btn-gg">
+                                            <i class="fa-brands fa-google"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-4">
+                                    <p class="small mb-0">Bạn chưa có tài khoản? <a href="register.html" class="fw-bold" style="color: var(--accent-color);">Đăng ký ngay</a></p>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane fade" id="nav-admin" role="tabpanel">
+                                <form action="admin_dashboard.html" method="POST">
+                                    <div class="alert alert-warning small py-2" role="alert">
+                                        <i class="fa-solid fa-shield-halved me-1"></i> Khu vực dành riêng cho quản trị viên.
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="adminID" placeholder="Admin ID" required>
+                                        <label for="adminID">Mã nhân viên / Email quản trị</label>
+                                    </div>
+                                    <div class="form-floating mb-3 position-relative">
+                                        <input type="password" class="form-control" id="adminPassword" placeholder="Password" required>
+                                        <label for="adminPassword">Mật khẩu truy cập</label>
+                                        <span class="position-absolute top-50 end-0 translate-middle-y me-3 cursor-pointer" onclick="togglePassword('adminPassword')">
+                                            <i class="fa-regular fa-eye text-muted"></i>
+                                        </span>
+                                    </div>
+                                    <button type="submit" class="btn btn-dark w-100 py-2 fs-6 mt-2">TRUY CẬP HỆ THỐNG</button>
+                                </form>
+                                <div class="text-center mt-3">
+                                    <a href="#" class="small text-muted">Quên mật khẩu quản trị?</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <div class="logo">
+                <img src="assets/logo – Đã sửa.png" alt="Beauty Cosmetics">
+            </div>
+            <div class="menu">
+                <ul class="d-flex">
+                    <li><a href="index.html">TRANG CHỦ</a></li>
+                    <li><a href="about.html">GIỚI THIỆU</a></li>
+                    <li><a href="service.html">DỊCH VỤ</a></li>
+                    <li><a href="blog.html">KINH NGHIỆM</a></li>
+                    <li><a href="contact.html">LIÊN HỆ</a></li>
+                </ul>
+            </div>
+            <div class="social">
+                <a href="#" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+            <div class="contact">
+                <p>📍 Địa chỉ: 1/181 Hàn mặc Tử, Vĩ Dạ, Tp.Huế</p>
+                <p>📞 Hotline: 0393.119.117</p>
+                <p>✉ Email: nkbeauty@gmail.com</p>
+            </div>
+            <div class="footline">
+                <p>© 2025 Beauty Cosmetics | All rights reserved.</p>
+            </div>
+        </div>
+        <div class="backtop" onclick="backtop()"><i class="fa-solid fa-arrow-up-long"></i></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/auth.js"></script>
+    
+</body>
+</html>
