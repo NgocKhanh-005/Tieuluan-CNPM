@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+    --text-pink: #f7a9a8;     
+    --text-dark-pink: #e91e63;
+    --bg-light-pink: #fff5f7; 
+    --font-heading: 'Playfair Display', serif;
+    --font-text: 'Lora', serif;
+}
+
+
+body {
+    font-family: var(--font-text);
+    color: #444;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading);
+    color: #333;
+}
+
+.text-pink {
+    color: var(--text-dark-pink) !important;
+}
+
+.text-muted {
+    color: #666 !important;
+}
+
+.ls-2 {
+    letter-spacing: 2px;
+}
+
+.font-serif {
+    font-family: var(--font-heading);
+}
+
+.separator {
+    width: 80px;
+    height: 3px;
+    margin-top: 15px;
+    border-radius: 2px;
+}
+.bg-pink {
+    background-color: var(--text-dark-pink);
+}
+.bg-light-pink {
+    background-color: var(--bg-light-pink);
+}
+
+.hero-section {
+    height: 60vh; 
+    min-height: 400px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 0px; 
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    animation: zoomEffect 20s infinite alternate; 
+}
+
+@keyframes zoomEffect {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.hero-brand-name {
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+.hero-tagline {
+    font-size: 1.1rem;
+    font-weight: 400;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+.btn-custom {
+    background-color: white;
+    color: var(--text-dark-pink);
+    border: none;
+    font-family: var(--font-text);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-custom:hover {
+    background-color: var(--text-dark-pink);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.story-section .image-wrapper {
+    padding: 0;     
+    position: relative; 
+    z-index: 1;
+    border-radius: 10px; 
+    overflow: hidden; 
+}
+
+.decorative-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    border: 5px solid var(--text-pink); 
+    border-radius: 10px;
+    transform: none; 
+    z-index: 10; 
+    pointer-events: none;  
+    box-sizing: border-box; 
+}
+
+.info-card {
+    transition: all 0.4s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.hover-lift:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(233, 30, 99, 0.1) !important;
+}
+
+.icon-box {
+    width: 80px;
+    height: 80px;
+    background-color: #fff0f3;
+    transition: all 0.3s ease;
+}
+
+.hover-lift:hover .icon-box {
+    background-color: var(--text-dark-pink);
+}
+
+.hover-lift:hover .icon-box i {
+    color: white !important;
+}
+
+.commitment-item {
+    transition: transform 0.3s ease;
+}
+.commitment-item:hover {
+    transform: translateY(-5px);
+}
+.commitment-item i {
+    transition: transform 0.3s;
+}
+.commitment-item:hover i {
+    transform: scale(1.1);
+}
+
+.team-img-wrapper {
+    width: 200px;
+    height: 200px;
+    padding: 5px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #eee;
+}
+
+.team-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 5px solid white; 
+    transition: transform 0.4s ease;
+}
+
+.team-card:hover .team-photo {
+    transform: scale(1.05);
+}
+
+.quote-box {
+    border-top: 4px solid var(--text-pink);
+}
+
+
+.cta-section {
+    background-color: var(--text-dark-pink);
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        height: auto;
+        padding: 80px 0;
+    }
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    .decorative-border {
+        display: none; 
+    }
+}
+
+
+.navbar .nav-link {
+    white-space: nowrap !important; 
+}
+
+@media (min-width: 992px) {
+    .navbar .nav-link {
+        font-size: 16px; 
+        margin: 0 5px;   
+    }
+    .navbar-icon {
+        gap: 0.5rem !important; 
+    }
+}

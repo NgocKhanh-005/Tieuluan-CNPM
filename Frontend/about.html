@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giới Thiệu | NK-BeautyCosmetics</title>
+    <meta name="description" content="Tìm hiểu về câu chuyện, sứ mệnh và giá trị cốt lõi của NK-BeautyCosmetics.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/about.css" />
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/logo – Đã sửa.png" alt="NK-BeautyCosmetics">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMobile">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">Giới thiệu</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="products.html" data-bs-toggle="dropdown">Sản phẩm</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="makeup.html">Trang điểm</a></li>
+                            <li><a class="dropdown-item" href="skincare.html">Chăm sóc da</a></li>
+                            <li><a class="dropdown-item" href="perfume.html">Nước hoa</a></li>
+                            <li><a class="dropdown-item" href="Forman.html">Nam giới</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link " href="service.html">Dịch vụ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Bí quyết làm đẹp</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+
+                <div class="navbar-icon d-flex align-items-center gap-3">
+                    <a href="search.html" class="text-dark"><i class="fa-solid fa-magnifying-glass"></i></a>
+                    <a href="cart.html" class="text-dark position-relative">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none; font-size: 0.6rem;">
+                            0
+                        </span>
+                    </a>
+                    <div id="user-section" class="d-flex align-items-center gap-2">
+                        <a href="login.html" id="login-btn" class="text-dark"><i class="fa-solid fa-user"></i></a>
+                        <span id="user-name" class="fw-bold small text-primary" style="display: none;"></span>
+                        <a href="#" id="logout-btn" class="text-danger small" style="display: none;" title="Đăng xuất">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-end" id="menuMobile">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">NK-BeautyCosmetics</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body">
+            <ul class="list-unstyled">
+                <li><a href="index.html" class="d-block py-2">Trang chủ</a></li>
+                <li><a href="about.html" class="d-block py-2 active">Giới thiệu</a></li>
+                <li class="py-2">
+                    <a href="products.html" class="d-block">Sản phẩm</a>
+                    <ul class="submenu list-unstyled ps-3">
+                        <li><a href="makeup.html" class="d-block py-1">Trang điểm</a></li>
+                        <li><a href="skincare.html" class="d-block py-1">Chăm sóc da</a></li>
+                        <li><a href="perfume.html" class="d-block py-1">Nước hoa</a></li>
+                        <li><a href="accessories.html" class="d-block py-1">Phụ kiện làm đẹp</a></li>
+                    </ul>
+                </li>
+                <li><a href="blog.html" class="d-block py-2">Bí quyết làm đẹp</a></li>
+                <li><a href="contact.html" class="d-block py-2">Liên hệ</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+    <main>
+        <section class="hero-section position-relative d-flex align-items-center justify-content-center">
+            <div class="hero-overlay"></div>
+            <img src="assets/hình nền mở đầu.png" alt="NK-BeautyCosmetics Background" class="hero-bg"
+                onerror="this.src='https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?q=80&w=1920&auto=format&fit=crop'">
+            <div class="container text-center text-white position-relative z-2" data-aos="fade-up"
+                data-aos-duration="1000">
+                <span class="hero-subtitle d-block mb-3">Since 2025</span>
+                <h1 class="hero-brand-name display-3 fw-bold mb-4">NK-BeautyCosmetics</h1>
+                <p class="hero-tagline lead mb-5 mx-auto" style="max-width: 700px;">
+                    Hành trình đánh thức vẻ đẹp tiềm ẩn, nơi sự tinh tế gặp gỡ đẳng cấp.
+                </p>
+                <a href="#our-story" class="btn btn-custom btn-lg rounded-pill px-5">Khám Phá Ngay</a>
+            </div>
+        </section>
+
+        <section id="our-story" class="py-5 bg-white story-section">
+            <div class="container py-lg-5">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+                        <div class="image-wrapper position-relative">
+                            <div class="decorative-border"></div>
+                            <img src="assets/our-story.png" class="img-fluid rounded shadow-lg position-relative z-1"
+                                alt="Câu chuyện thương hiệu"
+                                onerror="this.src='https://images.unsplash.com/photo-1596462502278-27bfdd403cc2?q=80&w=1000&auto=format&fit=crop'">
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                        <span class="text-uppercase text-pink fw-bold ls-2">Về Chúng Tôi</span>
+                        <h2 class="section-title mb-4 mt-2">Nguồn Cảm Hứng Bất Tận</h2>
+                        <p class="text-muted mb-4">
+                            NK-BeautyCosmetics không chỉ là một thương hiệu mỹ phẩm, đó là kết tinh của niềm đam mê cái đẹp và khát khao mang lại sự tự tin cho phụ nữ Á Đông.
+                        </p>
+                        <p class="text-muted mb-4">
+                            Chúng tôi tin rằng vẻ đẹp đích thực bắt nguồn từ sự thấu hiểu và yêu thương bản thân. Mỗi sản phẩm được trao đến tay bạn là một lời cam kết về chất lượng, an toàn và sự trân trọng tuyệt đối.
+                        </p>
+                        
+                        <div class="row mt-5 text-center">
+                            <div class="col-4">
+                                <h3 class="fw-bold text-dark counter">100%</h3>
+                                <p class="small text-muted text-uppercase">Chính Hãng</p>
+                            </div>
+                            <div class="col-4 border-start border-end">
+                                <h3 class="fw-bold text-dark counter">5K+</h3>
+                                <p class="small text-muted text-uppercase">Khách Hàng</p>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="fw-bold text-dark counter">24/7</h3>
+                                <p class="small text-muted text-uppercase">Hỗ Trợ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-light-pink position-relative">
+            <div class="container py-lg-4">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <span class="text-uppercase text-pink fw-bold ls-2">Giá Trị Cốt Lõi</span>
+                    <h2 class="section-title mt-2">Điều Làm Nên Sự Khác Biệt</h2>
+                    <div class="separator mx-auto bg-pink"></div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                        <div class="info-card h-100 text-center p-4 bg-white rounded-3 shadow-sm hover-lift">
+                            <div class="icon-box mb-4 mx-auto bg-light-pink rounded-circle d-flex align-items-center justify-content-center">
+                                <i class="fas fa-bullseye fa-2x text-pink"></i>
+                            </div>
+                            <h3 class="h4 font-serif fw-bold mb-3">Sứ Mệnh</h3>
+                            <p class="text-muted small">Mang đến giải pháp làm đẹp toàn diện, an toàn và hiệu quả, giúp mỗi khách hàng tự tin tỏa sáng với vẻ đẹp riêng.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="info-card h-100 text-center p-4 bg-white rounded-3 shadow-sm hover-lift">
+                            <div class="icon-box mb-4 mx-auto bg-light-pink rounded-circle d-flex align-items-center justify-content-center">
+                                <i class="fas fa-eye fa-2x text-pink"></i>
+                            </div>
+                            <h3 class="h4 font-serif fw-bold mb-3">Tầm Nhìn</h3>
+                            <p class="text-muted small">Trở thành biểu tượng uy tín hàng đầu trong ngành mỹ phẩm, kiến tạo một cộng đồng làm đẹp thông thái và bền vững.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="info-card h-100 text-center p-4 bg-white rounded-3 shadow-sm hover-lift">
+                            <div class="icon-box mb-4 mx-auto bg-light-pink rounded-circle d-flex align-items-center justify-content-center">
+                                <i class="fas fa-gem fa-2x text-pink"></i>
+                            </div>
+                            <h3 class="h4 font-serif fw-bold mb-3">Giá Trị</h3>
+                            <p class="text-muted small"><strong>Tận Tâm - Uy Tín - Chất Lượng</strong>. Chúng tôi đặt lợi ích và sức khỏe của khách hàng làm kim chỉ nam cho mọi hoạt động.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-white">
+            <div class="container py-lg-4">
+                <h2 class="section-title text-center mb-5" data-aos="fade-up">Cam Kết Vàng</h2>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-6 col-md-3 text-center" data-aos="zoom-in" data-aos-delay="0">
+                        <div class="commitment-item p-3">
+                            <i class="fas fa-certificate fa-3x text-pink mb-3"></i>
+                            <h5 class="fw-bold">100% Chính Hãng</h5>
+                            <p class="small text-muted">Nguồn gốc rõ ràng</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 text-center" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="commitment-item p-3">
+                            <i class="fas fa-shipping-fast fa-3x text-pink mb-3"></i>
+                            <h5 class="fw-bold">Giao Hàng Nhanh</h5>
+                            <p class="small text-muted">Toàn quốc 2-4 ngày</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 text-center" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="commitment-item p-3">
+                            <i class="fas fa-headset fa-3x text-pink mb-3"></i>
+                            <h5 class="fw-bold">Tư Vấn 24/7</h5>
+                            <p class="small text-muted">Chuyên nghiệp, tận tâm</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 text-center" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="commitment-item p-3">
+                            <i class="fas fa-sync-alt fa-3x text-pink mb-3"></i>
+                            <h5 class="fw-bold">Đổi Trả Dễ Dàng</h5>
+                            <p class="small text-muted">Trong vòng 7 ngày</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-light-pink team-section">
+            <div class="container py-lg-4">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <h2 class="section-title">Đội Ngũ Sáng Lập</h2>
+                    <p class="text-muted">Những người đứng sau câu chuyện của NK-Beauty</p>
+                </div>
+
+                <div class="row justify-content-center g-5">
+                    <div class="col-md-5 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="team-card text-center position-relative">
+                            <div class="team-img-wrapper mx-auto mb-4">
+                                <img src="assets/nk.png" alt="Founder Ngọc Khánh" class="img-fluid rounded-circle shadow-lg team-photo"
+                                    onerror="this.src='https://via.placeholder.com/200?text=NK'">
+                            </div>
+                            <h4 class="font-serif fw-bold mb-1">Ngọc Khánh</h4>
+                            <p class="text-pink fw-medium mb-3">Founder & CEO</p>
+                            <div class="quote-box position-relative p-4 bg-white rounded-3 shadow-sm">
+                                <i class="fas fa-quote-left text-pink opacity-25 position-absolute top-0 start-0 m-3"></i>
+                                <p class="fst-italic text-muted mb-0 small">"Vẻ đẹp là sức mạnh, và sứ mệnh của tôi là trao sức mạnh đó cho bạn thông qua sự tự tin và rạng rỡ."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="team-card text-center position-relative">
+                            <div class="team-img-wrapper mx-auto mb-4">
+                                <img src="assets/pea.png" alt="Expert PEA" class="img-fluid rounded-circle shadow-lg team-photo"
+                                    onerror="this.src='https://via.placeholder.com/200?text=PEA'">
+                            </div>
+                            <h4 class="font-serif fw-bold mb-1">PEA</h4>
+                            <p class="text-pink fw-medium mb-3">Skincare Expert</p>
+                            <div class="quote-box position-relative p-4 bg-white rounded-3 shadow-sm">
+                                <i class="fas fa-quote-left text-pink opacity-25 position-absolute top-0 start-0 m-3"></i>
+                                <p class="fst-italic text-muted mb-0 small">"Lắng nghe làn da là bước đầu tiên để chạm tới vẻ đẹp khỏe mạnh và bền vững từ sâu bên trong."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 cta-section text-center text-white position-relative" style="background-image: url('assets/footer-bg-pattern.png'); background-color: var(--primary-color);">
+            <div class="container position-relative z-1" data-aos="zoom-in">
+                <h2 class="cta-title font-playfair display-5 fw-bold mb-4">Bạn Đã Sẵn Sàng Tỏa Sáng?</h2>
+                <p class="lead mb-4 opacity-90">Hãy để NK-BeautyCosmetics đồng hành cùng bạn trên hành trình chăm sóc sắc đẹp.</p>
+                <a href="products.html" class="btn btn-light btn-lg rounded-pill px-5 text-pink fw-bold shadow-sm">Mua Sắm Ngay</a>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="footer">
+        <div class="container">
+            <div class="logo">
+                <img src="assets/logo – Đã sửa.png" alt="Beauty Cosmetics">
+            </div>
+
+            <div class="menu">
+                <ul class="d-flex flex-wrap justify-content-center">
+                    <li><a href="index.html">TRANG CHỦ</a></li>
+                    <li><a href="about.html">GIỚI THIỆU</a></li>
+                    <li><a href="products.html">SẢN PHẨM</a></li>
+                    <li><a href="blog.html">KINH NGHIỆM</a></li>
+                    <li><a href="contact.html">LIÊN HỆ</a></li>
+                </ul>
+            </div>
+
+            <div class="social mb-3">
+                <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+
+            <div class="contact">
+                <p>📍 Địa chỉ: 1/181 Hàn mặc Tử, Vĩ Dạ, Tp.Huế</p>
+                <p>📞 Hotline: 0393.119.117</p>
+                <p>✉ Email: nkbeauty@gmail.com</p>
+            </div>
+
+            <div class="footline">
+                <p>© 2025 Beauty Cosmetics | All rights reserved.</p>
+            </div>
+        </div>
+        <div class="backtop" onclick="window.scrollTo({top: 0, behavior: 'smooth'});"><i class="fa-solid fa-arrow-up-long"></i></div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <script src="js/about.js"></script>
+    
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+
+</html>
