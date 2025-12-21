@@ -47,7 +47,6 @@ document.addEventListener('DOMContentLoaded', function() {
             const imgSrc = modal.querySelector('#qv-img').src;
             const qtyInput = modal.querySelector('input[type="number"]');
             const qty = qtyInput ? parseInt(qtyInput.value) : 1;
-
             const price = parseInt(priceText.replace(/\./g, '').replace(/[^\d]/g, ''));
             addToCart(name, price, imgSrc, qty);
             const modalInstance = bootstrap.Modal.getInstance(modal);
@@ -112,13 +111,11 @@ function addToCart(name, price, img, quantity = 1) {
 
     localStorage.setItem('nk_cart_items', JSON.stringify(cartItems));
 }
-
 function updateCartCountUI() {
     const cartCountEl = document.getElementById('cart-count');
     if (cartCountEl) {
         const cartItems = JSON.parse(localStorage.getItem('nk_cart_items')) || [];
         const totalQty = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-        
         cartCountEl.innerText = totalQty;
         if (totalQty > 0) {
             cartCountEl.style.display = 'inline-block';
@@ -179,7 +176,7 @@ function setupBackToTop() {
                     backtopBtn.style.pointerEvents = 'auto';
                 }, 10);
             } else {
-                backtopBtn.style.opacity = '0';
+                backtopBtn.style.opacity = '0'; ''
                 backtopBtn.style.pointerEvents = 'none';
                 setTimeout(() => { 
                      if (window.scrollY <= 300) backtopBtn.style.display = 'none'; 
