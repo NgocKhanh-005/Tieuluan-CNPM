@@ -1,0 +1,143 @@
+:root {
+    --skin-primary: #568c76;
+    --skin-dark: #3a6351;
+    --skin-light: #f1f8f5;
+    --brand-pink: #d63384;        
+    --font-playfair: 'Playfair Display', serif;
+}
+
+.active-pink {
+    color: var(--brand-pink) !important;
+    font-weight: 500;
+}
+
+.skincare-hero {
+    margin-top: 0px;
+    height: 75vh;
+    min-height: 550px;
+    background: url('https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center center no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.35); 
+    z-index: 1;
+}
+
+.hero-content-box {
+    background: rgba(46, 77, 60, 0.8);
+    backdrop-filter: blur(8px);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    color: #fff !important; 
+}
+
+.text-success { color: var(--skin-primary) !important; }
+.bg-success { background-color: var(--skin-primary) !important; }
+
+.btn-success {
+    background-color: var(--skin-primary);
+    border-color: var(--skin-primary);
+}
+.btn-success:hover {
+    background-color: var(--skin-dark);
+    border-color: var(--skin-dark);
+}
+
+.font-playfair { font-family: var(--font-playfair); }
+.ls-1 { letter-spacing: 1px; }
+
+.product-card {
+    transition: all 0.3s ease;
+}
+.shadow-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+}
+
+.product-image {
+    height: 220px;
+    width: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+.product-card:hover .product-image { transform: scale(1.1); }
+.mix-blend-multiply { mix-blend-mode: multiply; }
+
+.action-buttons {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+.product-card:hover .action-buttons {
+    opacity: 1; transform: translateY(0);
+}
+
+.btn-white {
+    background: #fff;
+    color: #333;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+}
+.btn-white:hover {
+    background: var(--skin-primary);
+    color: #fff;
+}
+
+.category-list a {
+    display: flex; justify-content: space-between;
+    padding: 8px 0;
+    color: #555; text-decoration: none;
+    border-bottom: 1px dashed #eee;
+    transition: 0.2s;
+}
+.category-list a:hover, .category-list a.active {
+    color: var(--skin-primary);
+    padding-left: 5px;
+    font-weight: 500;
+}
+
+.backtop {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    width: 50px; height: 50px;
+    background: var(--brand-pink); 
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(214, 51, 132, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.backtop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.backtop:hover {
+    background: #c2185b;
+    transform: scale(1.1);
+}
+
+.fade-in-up { animation: fadeInUp 1s ease-out; }
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
