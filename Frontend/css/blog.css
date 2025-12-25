@@ -1,0 +1,182 @@
+/* ========================================================================= */
+/* BLOG PAGE STYLES */
+/* ========================================================================= */
+
+:root {
+    --primary-color: #f7a9a8;
+    --accent-color: #e91e63;
+    --text-dark: #333;
+    --font-serif: 'Playfair Display', serif;
+    --font-body: 'Lora', serif;
+}
+
+/* 1. Page Header (Banner đẹp) */
+.blog-header {
+    height: 50vh;
+    min-height: 350px;
+    background-image: url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=1920&q=80'); /* Ảnh nền Blog đẹp */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Hiệu ứng parallax */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0; 
+}
+
+.blog-header .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4); /* Lớp phủ tối màu */
+    z-index: 1;
+}
+
+.blog-header .sub-title {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* 2. Blog Cards (Bài viết) */
+.blog-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+}
+
+.blog-card .img-container {
+    height: 250px;
+    position: relative;
+}
+
+/* Bài nổi bật (Featured) có ảnh lớn hơn */
+.blog-card.featured .img-container {
+    height: 400px;
+}
+
+.blog-card .img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.blog-card:hover .img-container img {
+    transform: scale(1.05); /* Zoom ảnh khi hover */
+}
+
+/* Typography */
+.hover-pink {
+    transition: color 0.3s;
+}
+.hover-pink:hover {
+    color: var(--accent-color) !important;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 3. Sidebar Widgets */
+.sidebar-widget .widget-title {
+    position: relative;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+}
+
+.sidebar-widget .widget-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background-color: var(--accent-color);
+}
+
+/* Category List */
+.category-list a {
+    transition: all 0.3s;
+    padding: 5px 0;
+    border-bottom: 1px dashed transparent;
+}
+
+.category-list a:hover {
+    color: var(--accent-color) !important;
+    padding-left: 5px;
+    border-bottom-color: #eee;
+}
+
+/* Tag Cloud */
+.tag-cloud a {
+    transition: all 0.3s;
+}
+.tag-cloud a:hover {
+    background-color: var(--accent-color) !important;
+    color: white !important;
+    border-color: var(--accent-color) !important;
+}
+
+/* 4. Pagination */
+.pagination .page-link {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+    border: 1px solid #eee;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+.pagination .page-link:hover:not(.active) {
+    background-color: #fce4ec;
+    color: var(--accent-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .blog-header {
+        height: 40vh;
+    }
+    .blog-card.featured .img-container {
+        height: 250px;
+    }
+}
+
+/* --- FIX LỖI NAVBAR KHI ĐĂNG NHẬP (Đồng bộ với Index) --- */
+.navbar .nav-link {
+    white-space: nowrap !important;
+}
+
+@media (min-width: 992px) {
+    .navbar .nav-link {
+        font-size: 16px;
+        margin: 0 5px;
+    }
+    .navbar-icon {
+        gap: 0.5rem !important;
+    }
+}
