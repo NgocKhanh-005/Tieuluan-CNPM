@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bí Quyết Làm Đẹp | NK-BeautyCosmetics</title>
+    <meta name="description" content="Chia sẻ kiến thức chăm sóc da, xu hướng trang điểm và mẹo làm đẹp hữu ích từ chuyên gia.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/blog.css" />
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/logo – Đã sửa.png" alt="NK-BeautyCosmetics">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMobile">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="products.html" data-bs-toggle="dropdown">Sản phẩm</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="makeup.html">Trang điểm</a></li>
+                            <li><a class="dropdown-item" href="skincare.html">Chăm sóc da</a></li>
+                            <li><a class="dropdown-item" href="perfume.html">Nước hoa</a></li>
+                            <li><a class="dropdown-item" href="Forman.html">Nam giới</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link " href="service.html">Dịch vụ</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blog.html">Bí quyết làm đẹp</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+                <div class="navbar-icon d-flex align-items-center gap-3">
+                    <a href="search.html" class="text-dark"><i class="fa-solid fa-magnifying-glass"></i></a>
+                    <a href="cart.html" class="text-dark position-relative">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none; font-size: 0.6rem;">0</span>
+                    </a>
+                    <div id="user-section" class="d-flex align-items-center gap-2">
+                        <a href="login.html" id="login-btn" class="text-dark"><i class="fa-solid fa-user"></i></a>
+                        <span id="user-name" class="fw-bold small text-primary" style="display: none;"></span>
+                        <a href="#" id="logout-btn" class="text-danger small" style="display: none;"><i class="fa-solid fa-right-from-bracket"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-end" id="menuMobile">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">NK-BeautyCosmetics</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-unstyled">
+                <li><a href="index.html" class="d-block py-2">Trang chủ</a></li>
+                <li><a href="about.html" class="d-block py-2">Giới thiệu</a></li>
+                <li class="py-2">
+                    <a href="products.html" class="d-block">Sản phẩm</a>
+                    <ul class="submenu list-unstyled ps-3">
+                        <li><a href="makeup.html" class="d-block py-1">Trang điểm</a></li>
+                        <li><a href="skincare.html" class="d-block py-1">Chăm sóc da</a></li>
+                        <li><a href="perfume.html" class="d-block py-1">Nước hoa</a></li>
+                        <li><a href="Forman.html" class="d-block py-1">Nam giới</a></li>
+                    </ul>
+                </li>
+                <li><a href="blog.html" class="d-block py-2 active text-primary">Bí quyết làm đẹp</a></li>
+                <li><a href="contact.html" class="d-block py-2">Liên hệ</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="blog-header">
+        <div class="overlay"></div>
+        <div class="container position-relative z-2 text-center text-white">
+            <span class="sub-title">Cập nhật xu hướng mới nhất</span>
+            <h1 class="display-4 fw-bold font-serif">Beauty Blog & Tips</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Trang chủ</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">Blog</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="blog-section py-5">
+        <div class="container">
+            <div class="row g-5">
+                
+                <div class="col-lg-8">
+                    
+                    <article class="card blog-card featured mb-5 border-0 shadow-sm">
+                        <div class="img-container position-relative overflow-hidden rounded-top">
+                            <span class="badge bg-primary position-absolute top-0 start-0 m-3 px-3 py-2 z-2">Nổi Bật</span>
+                            <img src="assets/Serum dưỡng ẩm sâu Novage+ Proceuticals 24h Intense Hydration Power Drops.png" class="card-img-top" alt="Quy trình chăm sóc da" onerror="this.src='https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800'">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="meta-info text-muted small mb-2">
+                                <span><i class="fa-regular fa-calendar me-1"></i> 10/12/2025</span>
+                                <span class="mx-2">|</span>
+                                <span><i class="fa-regular fa-user me-1"></i> Bởi PEA</span>
+                                <span class="mx-2">|</span>
+                                <span><i class="fa-regular fa-folder me-1"></i> Skincare</span>
+                            </div>
+                            <h2 class="card-title font-serif fw-bold"><a href="#" class="text-dark text-decoration-none hover-pink">Quy trình chăm sóc da "Glass Skin" chuẩn Hàn Quốc cho người mới bắt đầu</a></h2>
+                            <p class="card-text text-secondary mt-3">Làn da căng bóng như gương (Glass Skin) không còn là giấc mơ xa vời. Khám phá ngay quy trình 7 bước tối giản nhưng mang lại hiệu quả bất ngờ...</p>
+                            <a href="#" class="btn btn-outline-dark rounded-pill mt-2">Đọc tiếp <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </article>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <article class="card blog-card h-100 border-0 shadow-sm">
+                                <div class="img-container overflow-hidden rounded-top">
+                                    <img src="assets/Son môi bán lì Giordani Gold Iconic Satin Lipstick SPF 15.png " class="card-img-top" alt="Chọn son môi" onerror="this.src='https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=500'">
+                                </div>
+                                <div class="card-body p-4">
+                                    <div class="meta-info text-muted small mb-2">Makeup • 08/12/2025</div>
+                                    <h4 class="card-title font-serif fw-bold h5"><a href="#" class="text-dark text-decoration-none hover-pink">5 Màu son "Hot Trend" dự đoán làm mưa làm gió năm 2026</a></h4>
+                                    <p class="card-text text-secondary small line-clamp-3">Từ tông đỏ gạch quyến rũ đến hồng đất nhẹ nhàng, hãy cùng điểm qua những thỏi son đáng sở hữu nhất...</p>
+                                </div>
+                                <div class="card-footer bg-white border-0 px-4 pb-4 pt-0">
+                                    <a href="#" class="text-uppercase fw-bold text-pink small text-decoration-none">Xem chi tiết</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-md-6">
+                            <article class="card blog-card h-100 border-0 shadow-sm">
+                                <div class="img-container overflow-hidden rounded-top">
+                                    <img src="assets/Nước hoa nữ Amber Elixir Eau de Parfum.png" class="card-img-top" alt="Chọn nước hoa" onerror="this.src='https://images.unsplash.com/photo-1541643600914-78b084683601?w=500'">
+                                </div>
+                                <div class="card-body p-4">
+                                    <div class="meta-info text-muted small mb-2">Nước hoa • 05/12/2025</div>
+                                    <h4 class="card-title font-serif fw-bold h5"><a href="#" class="text-dark text-decoration-none hover-pink">Bí mật mùi hương: Cách chọn nước hoa phù hợp với tính cách</a></h4>
+                                    <p class="card-text text-secondary small line-clamp-3">Nước hoa không chỉ là mùi thơm, nó là chữ ký của riêng bạn. Tìm hiểu các nhóm hương và cách lưu hương lâu nhất.</p>
+                                </div>
+                                <div class="card-footer bg-white border-0 px-4 pb-4 pt-0">
+                                    <a href="#" class="text-uppercase fw-bold text-pink small text-decoration-none">Xem chi tiết</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-md-6">
+                            <article class="card blog-card h-100 border-0 shadow-sm">
+                                <div class="img-container overflow-hidden rounded-top">
+                                    <img src="assets/Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection.png" class="card-img-top" alt="Trang điểm nền" onerror="this.src='https://images.unsplash.com/photo-1596462502278-27bfdd403cc2?w=500'">
+                                </div>
+                                <div class="card-body p-4">
+                                    <div class="meta-info text-muted small mb-2">Tips • 01/12/2025</div>
+                                    <h4 class="card-title font-serif fw-bold h5"><a href="#" class="text-dark text-decoration-none hover-pink">Lỗi trang điểm nền thường gặp khiến bạn trông già hơn tuổi</a></h4>
+                                    <p class="card-text text-secondary small line-clamp-3">Đánh nền quá dày, chọn sai tông màu hay bỏ qua bước dưỡng ẩm? Khắc phục ngay để có lớp nền hoàn hảo.</p>
+                                </div>
+                                <div class="card-footer bg-white border-0 px-4 pb-4 pt-0">
+                                    <a href="#" class="text-uppercase fw-bold text-pink small text-decoration-none">Xem chi tiết</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-md-6">
+                            <article class="card blog-card h-100 border-0 shadow-sm">
+                                <div class="img-container overflow-hidden rounded-top">
+                                    <img src="assets/Nam/Gel dưỡng ẩm North For Men Subzero 2-in-1 Moisturising Gel.png" class="card-img-top" alt="Chăm sóc da nam" onerror="this.src='https://images.unsplash.com/photo-1629198688000-71f23e745b6e?w=500'">
+                                </div>
+                                <div class="card-body p-4">
+                                    <div class="meta-info text-muted small mb-2">Nam giới • 28/11/2025</div>
+                                    <h4 class="card-title font-serif fw-bold h5"><a href="#" class="text-dark text-decoration-none hover-pink">Tại sao nam giới cũng cần dưỡng ẩm mỗi ngày?</a></h4>
+                                    <p class="card-text text-secondary small line-clamp-3">Làn da nam giới thường dày và nhiều dầu hơn, nhưng không có nghĩa là không cần cấp ẩm. Cùng tìm hiểu nhé!</p>
+                                </div>
+                                <div class="card-footer bg-white border-0 px-4 pb-4 pt-0">
+                                    <a href="#" class="text-uppercase fw-bold text-pink small text-decoration-none">Xem chi tiết</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <nav class="mt-5">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled"><a class="page-link rounded-circle mx-1" href="#"><i class="fa-solid fa-angle-left"></i></a></li>
+                            <li class="page-item active"><a class="page-link rounded-circle mx-1" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link rounded-circle mx-1" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link rounded-circle mx-1" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link rounded-circle mx-1" href="#"><i class="fa-solid fa-angle-right"></i></a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="sidebar-widget bg-white p-4 rounded shadow-sm mb-4">
+                        <h5 class="widget-title font-serif fw-bold mb-3">Tìm kiếm</h5>
+                        <form action="#" class="position-relative">
+                            <input type="text" class="form-control rounded-pill ps-4 pe-5" placeholder="Tìm bài viết...">
+                            <button class="btn position-absolute top-50 end-0 translate-middle-y me-2 text-muted border-0" type="submit">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="sidebar-widget bg-white p-4 rounded shadow-sm mb-4">
+                        <h5 class="widget-title font-serif fw-bold mb-3">Danh Mục</h5>
+                        <ul class="list-unstyled category-list">
+                            <li class="mb-2"><a href="#" class="d-flex justify-content-between text-decoration-none text-secondary">Skincare <span>(12)</span></a></li>
+                            <li class="mb-2"><a href="#" class="d-flex justify-content-between text-decoration-none text-secondary">Trang điểm <span>(8)</span></a></li>
+                            <li class="mb-2"><a href="#" class="d-flex justify-content-between text-decoration-none text-secondary">Nước hoa <span>(5)</span></a></li>
+                            <li class="mb-2"><a href="#" class="d-flex justify-content-between text-decoration-none text-secondary">Chăm sóc tóc <span>(3)</span></a></li>
+                            <li class="mb-0"><a href="#" class="d-flex justify-content-between text-decoration-none text-secondary">Lifestyle <span>(6)</span></a></li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-widget bg-white p-4 rounded shadow-sm mb-4">
+                        <h5 class="widget-title font-serif fw-bold mb-3">Bài Viết Mới</h5>
+                        
+                        <div class="recent-post d-flex align-items-center mb-3">
+                            <img src="assets/Duologi/Dầu gội ngăn ngừa gãy rụng DUOLOGI Fall Resist Shampoo.png" class="rounded object-fit-cover me-3" width="70" height="70" alt="Thumb" onerror="this.src='https://via.placeholder.com/70'">
+                            <div>
+                                <h6 class="font-serif mb-1"><a href="#" class="text-dark text-decoration-none line-clamp-2 hover-pink">Cách khắc phục tóc gãy rụng tại nhà</a></h6>
+                                <small class="text-muted"><i class="fa-regular fa-clock"></i> 2 giờ trước</small>
+                            </div>
+                        </div>
+
+                        <div class="recent-post d-flex align-items-center mb-3">
+                            <img src="assets/Phấn phủ Giordani Gold Serum Infused Pressed Powder.png" class="rounded object-fit-cover me-3" width="70" height="70" alt="Thumb" onerror="this.src='https://via.placeholder.com/70'">
+                            <div>
+                                <h6 class="font-serif mb-1"><a href="#" class="text-dark text-decoration-none line-clamp-2 hover-pink">Review phấn phủ Giordani Gold mới nhất</a></h6>
+                                <small class="text-muted"><i class="fa-regular fa-clock"></i> 1 ngày trước</small>
+                            </div>
+                        </div>
+
+                        <div class="recent-post d-flex align-items-center">
+                            <img src="assets/Dưỡng da/Gel rửa mặt & cạo râu North For Men Sensitive Protect Shaving & Cleansing Gel.png" class="rounded object-fit-cover me-3" width="70" height="70" alt="Thumb" onerror="this.src='https://via.placeholder.com/70'">
+                            <div>
+                                <h6 class="font-serif mb-1"><a href="#" class="text-dark text-decoration-none line-clamp-2 hover-pink">Top 3 sữa rửa mặt cho nam giới da dầu</a></h6>
+                                <small class="text-muted"><i class="fa-regular fa-clock"></i> 3 ngày trước</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget bg-white p-4 rounded shadow-sm">
+                        <h5 class="widget-title font-serif fw-bold mb-3">Tags Phổ Biến</h5>
+                        <div class="tag-cloud">
+                            <a href="#" class="badge bg-light text-dark text-decoration-none border fw-normal p-2 m-1">#Skincare</a>
+                            <a href="#" class="badge bg-light text-dark text-decoration-none border fw-normal p-2 m-1">#MakeupTutorial</a>
+                            <a href="#" class="badge bg-light text-dark text-decoration-none border fw-normal p-2 m-1">#Review</a>
+                            <a href="#" class="badge bg-light text-dark text-decoration-none border fw-normal p-2 m-1">#Organic</a>
+                            <a href="#" class="badge bg-light text-dark text-decoration-none border fw-normal p-2 m-1">#Perfume</a>
+                            <a href="#" class="badge bg-light text-dark text-decoration-none border fw-normal p-2 m-1">#Tips</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        <div class="container">
+            <div class="logo">
+                <img src="assets/logo – Đã sửa.png" alt="Beauty Cosmetics">
+            </div>
+            <div class="menu">
+                <ul class="d-flex">
+                    <li><a href="index.html">TRANG CHỦ</a></li>
+                    <li><a href="about.html">GIỚI THIỆU</a></li>
+                    <li><a href="service.html">DỊCH VỤ</a></li>
+                    <li><a href="blog.html">KINH NGHIỆM</a></li>
+                    <li><a href="contact.html">LIÊN HỆ</a></li>
+                </ul>
+            </div>
+            <div class="social">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+            <div class="contact">
+                <p>📍 Địa chỉ: 1/181 Hàn mặc Tử, Vĩ Dạ, Tp.Huế</p>
+                <p>📞 Hotline: 0393.119.117</p>
+                <p>✉ Email: nkbeauty@gmail.com</p>
+            </div>
+            <div class="footline">
+                <p>© 2025 Beauty Cosmetics | All rights reserved.</p>
+            </div>
+        </div>
+        <div class="backtop" onclick="backtop()"><i class="fa-solid fa-arrow-up-long"></i></div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+    <script src="js/style.js"></script>
+    <script src="js/blog.js"></script>
+</body>
+</html>
