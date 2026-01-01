@@ -4,47 +4,57 @@
     --text-dark: #333;
     --font-playfair: 'Playfair Display', serif;
     --font-lora: 'Lora', serif;
+    --bg-light: #f8f9fa;
 }
 
 body {
     font-family: var(--font-lora);
     color: var(--text-dark);
+    background-color: #fff;
 }
 
-.font-playfair { font-family: var(--font-playfair); }
-.text-pink { color: var(--pink-primary) !important; }
-.bg-pink { background-color: var(--pink-primary) !important; }
-
 .search-hero {
-    margin-top: 0px;
-    height: 50vh;
+    margin-top: 0;
+    height: 60vh;
     min-height: 400px;
     background: url('https://images.unsplash.com/photo-1596462502278-27bfdd403cc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center center no-repeat;
     background-size: cover;
-    background-attachment: fixed;
+    background-attachment: fixed; 
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7));
     z-index: 1;
 }
 
 .search-box-wrapper {
     max-width: 700px;
     width: 100%;
+    position: relative;
+    z-index: 3;
 }
 
 .search-box-wrapper .form-control {
-    font-family: var(--font-playfair);
+    font-family: var(--font-lora);
     font-size: 1.1rem;
     border: none;
+    height: 60px;
+    padding-left: 60px; 
     transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
 }
 
 .search-box-wrapper .form-control:focus {
-    box-shadow: 0 0 20px rgba(233, 30, 99, 0.4);
+    background: #fff;
+    box-shadow: 0 0 25px rgba(233, 30, 99, 0.3);
+    transform: translateY(-2px);
 }
 
 .btn-search-submit {
@@ -53,27 +63,38 @@ body {
     background-color: var(--pink-primary);
     color: white;
     border: none;
-    transition: 0.3s;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(233, 30, 99, 0.3);
 }
 
 .btn-search-submit:hover {
     background-color: var(--text-dark);
-    transform: rotate(-45deg);
+    transform: translateY(-50%) scale(1.1) !important; 
+}
+
+.search-results {
+    background-color: var(--bg-light);
+    min-height: 50vh;
 }
 
 .product-card-search {
-    transition: all 0.3s ease;
+    transition: all 0.4s ease;
     background: #fff;
+    border-radius: 12px;
     overflow: hidden;
+    position: relative;
 }
 
 .product-card-search:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
 }
 
 .card-img-wrapper {
-    height: 280px;
+    height: 260px;  
     display: flex;
     align-items: center;
     justify-content: center;
@@ -85,69 +106,148 @@ body {
 
 .product-img {
     max-height: 100%;
-    width: auto;
-    object-fit: contain;
-    transition: transform 0.5s ease;
+    max-width: 100%;
+    object-fit: contain; 
+    transition: transform 0.6s ease;
 }
 
 .product-card-search:hover .product-img {
-    transform: scale(1.08);
+    transform: scale(1.08); 
 }
 
-.mix-blend-multiply { mix-blend-mode: multiply; }
+.mix-blend-multiply {
+    mix-blend-mode: multiply;
+}
 
 .overlay-actions {
     position: absolute;
-    bottom: -60px;
-    left: 0; right: 0;
+    bottom: -60px; 
+    left: 0; 
+    right: 0;
     display: flex;
     justify-content: center;
-    gap: 10px;
-    transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    gap: 12px;
+    transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
     opacity: 0;
+    z-index: 2;
+    padding-bottom: 15px;
 }
 
 .product-card-search:hover .overlay-actions {
-    bottom: 20px;
+    bottom: 10px; 
     opacity: 1;
 }
 
 .btn-action {
-    width: 40px; height: 40px;
+    width: 42px; 
+    height: 42px;
     border-radius: 50%;
     background: #fff;
-    border: 1px solid #eee;
-    display: flex; align-items: center; justify-content: center;
-    color: #333;
-    transition: 0.2s;
+    border: none;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    color: var(--text-dark);
+    transition: all 0.2s ease;
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
 }
 
 .btn-action:hover {
     background: var(--pink-primary);
     color: #fff;
-    border-color: var(--pink-primary);
+    transform: translateY(-3px);
 }
 
 .card-title a {
     color: var(--text-dark);
     text-decoration: none;
     transition: 0.2s;
+    font-size: 1rem;
+    display: block;
 }
-.card-title a:hover { color: var(--pink-primary); }
+
+.card-title a:hover {
+    color: var(--pink-primary);
+}
+
+.price {
+    margin-top: 5px;
+}
+
+.badge.bg-danger {
+    background-color: var(--pink-primary) !important;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+#quickViewModal .modal-content {
+    border-radius: 0;
+    overflow: hidden;
+}
+
+#quickViewModal img {
+    max-height: 350px;
+    object-fit: contain;
+}
+
+#quickViewModal .btn-dark {
+    background-color: var(--text-dark);
+    border: none;
+    transition: 0.3s;
+}
+
+#quickViewModal .btn-dark:hover {
+    background-color: var(--pink-primary);
+}
 
 .backtop {
     position: fixed;
-    bottom: 30px; right: 30px;
-    width: 45px; height: 45px;
+    bottom: 30px; 
+    right: 30px;
+    width: 45px; 
+    height: 45px;
     background: var(--pink-primary);
     color: #fff;
     border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
     cursor: pointer;
     z-index: 99;
     opacity: 0;
-    transition: 0.3s;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(233, 30, 99, 0.3);
 }
-.backtop.show { opacity: 1; }
-.backtop:hover { background: var(--text-dark); transform: translateY(-3px); }
+
+.backtop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.backtop:hover {
+    background: var(--text-dark);
+    transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+    .search-hero {
+        height: 40vh;
+        min-height: 300px;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+
+    .card-img-wrapper {
+        height: 200px;  
+    }
+    
+    .overlay-actions {
+        opacity: 1;
+        bottom: 10px; 
+    }
+}

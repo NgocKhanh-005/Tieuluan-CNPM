@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     
-    
+
     const productsDb = [
         { id: 1, name: "Son lì The One Colour Unlimited Matte", category: "Trang điểm", price: 320000, oldPrice: 400000, img: "assets/Son lì The One Colour Unlimited Matte Lipstick.png" },
         { id: 2, name: "Kem nền Giordani Gold Serum Boost", category: "Trang điểm", price: 720000, oldPrice: 900000, img: "assets/Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection.png" },
@@ -16,89 +16,143 @@ document.addEventListener("DOMContentLoaded", function () {
         { id: 12, name: "Cọ trang điểm The One", category: "Trang điểm", price: 380000, oldPrice: 0, img: "assets/Cọ trang điểm chân mày 2 đầu The One Dual Eyebrow Brush.png" }
     ];
 
-    updateCartCountUI();
 
-    const urlParams = new URLSearchParams(window.location.search);
-    let keyword = urlParams.get('q') || ''; 
+    updateCartCountUI();
+    checkLoginStatus();
+
     const searchInput = document.getElementById('searchInputPage');
     const searchKeywordLabel = document.getElementById('searchKeyword');
     const resultCountLabel = document.getElementById('resultCount');
     const searchResultsContainer = document.getElementById('searchResults');
     const loadingState = document.getElementById('loadingState');
     const emptyState = document.getElementById('emptyState');
-    const toastEl = document.getElementById('cartToast');
-    const toast = new bootstrap.Toast(toastEl);
-    if (searchInput) searchInput.value = keyword;
 
-    function performSearch(query) {
+
+    function removeVietnameseTones(str) {
+        str = str.replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g, "a");
+        str = str.replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g, "e");
+        str = str.replace(/ì|í|ị|ỉ|ĩ/g, "i");
+        str = str.replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g, "o");
+        str = str.replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g, "u");
+        str = str.replace(/ỳ|ý|ỵ|ỷ|ỹ/g, "y");
+        str = str.replace(/đ/g, "d");
+        str = str.replace(/À|Á|Ạ|Ả|Ã|Â|Ầ|Ấ|Ậ|Ẩ|Ẫ|Ă|Ằ|Ắ|Ặ|Ẳ|Ẵ/g, "A");
+        str = str.replace(/È|É|Ẹ|Ẻ|Ẽ|Ê|Ề|Ế|Ệ|Ể|Ễ/g, "E");
+        str = str.replace(/Ì|Í|Ị|Ỉ|Ĩ/g, "I");
+        str = str.replace(/Ò|Ó|Ọ|Ỏ|Õ|Ô|Ồ|Ố|Ộ|Ổ|Ỗ|Ơ|Ờ|Ớ|Ợ|Ở|Ỡ/g, "O");
+        str = str.replace(/Ù|Ú|Ụ|Ủ|Ũ|Ư|Ừ|Ứ|Ự|Ử|Ữ/g, "U");
+        str = str.replace(/Ỳ|Ý|Ỵ|Ỷ|Ỹ/g, "Y");
+        str = str.replace(/Đ/g, "D");
+
+        str = str.replace(/\u0300|\u0301|\u0303|\u0309|\u0323/g, ""); 
+        return str.toLowerCase();
+    }
+
+
+    function performSearch(keyword) {
+
+        
+        let filtered = [];
+
+
+        if (!keyword || keyword.trim() === '') {
+            filtered = productsDb;
+            if (searchKeywordLabel) searchKeywordLabel.innerText = "Tất cả sản phẩm";
+        } else {
+
+            const normalizedKeyword = removeVietnameseTones(keyword);
+            
+            filtered = productsDb.filter(p => {
+                const normalizedName = removeVietnameseTones(p.name);
+                const normalizedCategory = removeVietnameseTones(p.category);
+                return normalizedName.includes(normalizedKeyword) || normalizedCategory.includes(normalizedKeyword);
+            });
+
+            if (searchKeywordLabel) searchKeywordLabel.innerText = `"${keyword}"`;
+        }
+
+
+        if (resultCountLabel) resultCountLabel.innerText = `Tìm thấy ${filtered.length} kết quả`;
+
+
+        renderProducts(filtered);
+    }
+
+
+    function renderProducts(products) {
         searchResultsContainer.innerHTML = '';
-        loadingState.classList.remove('d-none');
-        emptyState.classList.add('d-none');
-        if (searchKeywordLabel) searchKeywordLabel.innerText = `"${query}"`;
-
-        setTimeout(() => {
-            loadingState.classList.add('d-none');
-
-            const filtered = productsDb.filter(p => 
-                p.name.toLowerCase().includes(query.toLowerCase()) || 
-                p.category.toLowerCase().includes(query.toLowerCase())
-            );
-
-            if (resultCountLabel) resultCountLabel.innerText = `Tìm thấy ${filtered.length} kết quả`;
-
-            if (filtered.length > 0) {
-                filtered.forEach(product => {
-                    const cardHTML = `
-                        <div class="col-6 col-md-4 col-lg-3 animate__animated animate__fadeInUp">
-                            <div class="product-card-search card h-100 border-0 shadow-sm">
-                                <div class="card-img-wrapper position-relative">
-                                    <img src="${product.img}" class="img-fluid product-img mix-blend-multiply" alt="${product.name}">
-                                    ${product.oldPrice ? '<span class="badge bg-danger position-absolute top-0 start-0 m-3">Sale</span>' : ''}
-                                    
-                                    <div class="overlay-actions">
-                                        <button class="btn-action quick-view" 
-                                            data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                            data-img="${product.img}" data-name="${product.name}" data-price="${formatCurrency(product.price)}">
-                                            <i class="fa-regular fa-eye"></i>
-                                        </button>
-                                        <button class="btn-action add-cart" onclick="addToCartSearch('${product.name}', ${product.price}, '${product.img}')">
-                                            <i class="fa-solid fa-cart-shopping"></i>
-                                        </button>
-                                    </div>
+        
+        if (products.length > 0) {
+            emptyState.classList.add('d-none'); 
+            
+            products.forEach(product => {
+                const cardHTML = `
+                    <div class="col-6 col-md-4 col-lg-3 animate__animated animate__fadeIn">
+                        <div class="product-card-search card h-100 border-0 shadow-sm">
+                            <div class="card-img-wrapper position-relative">
+                                <img src="${product.img}" class="img-fluid product-img mix-blend-multiply" alt="${product.name}" onerror="this.src='assets/logo – Đã sửa.png'">
+                                ${product.oldPrice ? '<span class="badge bg-danger position-absolute top-0 start-0 m-3">Sale</span>' : ''}
+                                
+                                <div class="overlay-actions">
+                                    <button class="btn-action quick-view" 
+                                        data-bs-toggle="modal" data-bs-target="#quickViewModal"
+                                        data-img="${product.img}" data-name="${product.name}" data-price="${formatCurrency(product.price)}">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action add-cart" onclick="addToCartSearch('${product.name}', ${product.price}, '${product.img}')">
+                                        <i class="fa-solid fa-cart-shopping"></i>
+                                    </button>
                                 </div>
-                                <div class="card-body text-center p-3">
-                                    <p class="text-muted small text-uppercase mb-1">${product.category}</p>
-                                    <h6 class="card-title font-playfair fw-bold text-truncate"><a href="product_detail.html">${product.name}</a></h6>
-                                    <div class="price">
-                                        <span class="text-pink fw-bold">${formatCurrency(product.price)}</span>
-                                        ${product.oldPrice ? `<span class="text-muted text-decoration-line-through small ms-2">${formatCurrency(product.oldPrice)}</span>` : ''}
-                                    </div>
+                            </div>
+                            <div class="card-body text-center p-3">
+                                <p class="text-muted small text-uppercase mb-1">${product.category}</p>
+                                <h6 class="card-title font-playfair fw-bold text-truncate"><a href="#" class="text-decoration-none text-dark">${product.name}</a></h6>
+                                <div class="price">
+                                    <span class="text-pink fw-bold">${formatCurrency(product.price)}</span>
+                                    ${product.oldPrice ? `<span class="text-muted text-decoration-line-through small ms-2">${formatCurrency(product.oldPrice)}</span>` : ''}
                                 </div>
                             </div>
                         </div>
-                    `;
-                    searchResultsContainer.insertAdjacentHTML('beforeend', cardHTML);
-                });
-            } else {
-                emptyState.classList.remove('d-none');
-            }
-        }, 600); 
+                    </div>
+                `;
+                searchResultsContainer.insertAdjacentHTML('beforeend', cardHTML);
+            });
+        } else {
+            emptyState.classList.remove('d-none'); 
+        }
     }
 
-    performSearch(keyword);
+   
+    if (searchInput) {
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let urlKeyword = urlParams.get('q') || '';
+        
+
+        if(urlKeyword) {
+            searchInput.value = urlKeyword;
+            performSearch(urlKeyword);
+        } else {
+
+            performSearch('');
+        }
+
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value;
+            performSearch(query);
+        });
+    }
 
     const searchForm = document.getElementById('mainSearchForm');
     if (searchForm) {
         searchForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            const newKeyword = searchInput.value.trim();    
-            const newUrl = `${window.location.pathname}?q=${encodeURIComponent(newKeyword)}`;
-            window.history.pushState({path: newUrl}, '', newUrl);
-            performSearch(newKeyword);
         });
     }
 
-      const quickViewModal = document.getElementById('quickViewModal');
+
+    const quickViewModal = document.getElementById('quickViewModal');
     if (quickViewModal) {
         quickViewModal.addEventListener('show.bs.modal', function (event) {
             const button = event.relatedTarget;
@@ -109,31 +163,31 @@ document.addEventListener("DOMContentLoaded", function () {
             quickViewModal.querySelector('#qv-img').src = img;
             quickViewModal.querySelector('#qv-name').innerText = name;
             quickViewModal.querySelector('#qv-price').innerText = price;
-        });
-
-       
-        const modalAddBtn = document.getElementById('modal-add-to-cart-btn');
-        if(modalAddBtn) {
-           
-            const newBtn = modalAddBtn.cloneNode(true);
-            modalAddBtn.parentNode.replaceChild(newBtn, modalAddBtn);
             
-            newBtn.addEventListener('click', function() {
-                const name = document.getElementById('qv-name').innerText;
-                const priceText = document.getElementById('qv-price').innerText;
-                const img = document.getElementById('qv-img').src;
-                const price = parseInt(priceText.replace(/\./g, '').replace(/[^\d]/g, ''));
+            const modalBtn = quickViewModal.querySelector('#modal-add-to-cart-btn');
+            const currentUser = JSON.parse(localStorage.getItem('nk_currentUser'));
+            
 
-                addToCartSearch(name, price, img);
-                
-                const myModal = bootstrap.Modal.getInstance(quickViewModal);
-                myModal.hide();
-            });
-        }
+            if(currentUser && currentUser.role === 'admin') {
+                if(modalBtn) modalBtn.style.display = 'none';
+            } else {
+                if(modalBtn) {
+                    modalBtn.style.display = 'block';
+
+                    const newBtn = modalBtn.cloneNode(true);
+                    modalBtn.parentNode.replaceChild(newBtn, modalBtn);
+                    
+                    newBtn.addEventListener('click', function() {
+                        const rawPrice = parseInt(price.replace(/\./g, '').replace(/[^\d]/g, ''));
+                        addToCartSearch(name, rawPrice, img);
+                        bootstrap.Modal.getInstance(quickViewModal).hide();
+                    });
+                }
+            }
+        });
     }
 
-    checkLoginStatus();
-    
+
     const backtopBtn = document.querySelector('.backtop');
     if(backtopBtn) {
         window.addEventListener('scroll', () => {
@@ -144,17 +198,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
+
+
 window.addToCartSearch = function(name, price, img) {
+
+    const currentUser = JSON.parse(localStorage.getItem('nk_currentUser'));
+    if (!currentUser) {
+        if(confirm("Bạn cần đăng nhập để mua hàng. Chuyển đến trang đăng nhập?")) {
+            window.location.href = "login.html";
+        }
+        return; 
+    }
+
+
+    if (currentUser.role === 'admin') {
+        alert("Admin chỉ có quyền xem, không thể mua hàng!");
+        return;
+    }
+
     let cartItems = JSON.parse(localStorage.getItem('nk_cart_items')) || [];
-
-    const newProduct = {
-        id: name,
-        name: name,
-        price: price,
-        img: img,
-        quantity: 1
-    };
-
+    const newProduct = { id: name, name: name, price: price, img: img, quantity: 1 };
     const existingIndex = cartItems.findIndex(item => item.name === newProduct.name);
 
     if (existingIndex > -1) {
@@ -164,7 +227,6 @@ window.addToCartSearch = function(name, price, img) {
     }
 
     localStorage.setItem('nk_cart_items', JSON.stringify(cartItems));
-    
     updateCartCountUI();
     
     const toastEl = document.getElementById('cartToast');
@@ -193,27 +255,60 @@ function formatCurrency(amount) {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
 }
 
+
 function checkLoginStatus() {
     const currentUser = JSON.parse(localStorage.getItem('nk_currentUser'));
     const loginBtn = document.getElementById('login-btn');
     const userNameSpan = document.getElementById('user-name');
     const logoutBtn = document.getElementById('logout-btn');
+    
+    const navCartIcon = document.querySelector('.navbar-icon a[href="cart.html"]');
 
     if (currentUser && loginBtn) {
         loginBtn.style.display = 'none';
-        if(userNameSpan) {
-            userNameSpan.style.display = 'inline-block';
-            userNameSpan.innerHTML = `Hi, ${currentUser.name}`;
+
+  
+        if (currentUser.role === 'admin') {
+            if (navCartIcon) navCartIcon.style.setProperty('display', 'none', 'important');
+
+            if (userNameSpan) {
+                userNameSpan.style.display = 'flex';
+                userNameSpan.style.alignItems = 'center';
+                userNameSpan.style.gap = '10px';
+                
+                userNameSpan.innerHTML = `
+                    <span class="fw-bold text-danger" style="white-space: nowrap;">
+                        Hi, Admin <i class="fa-solid fa-crown text-warning"></i>
+                    </span>
+                    <a href="admin.html" class="btn btn-dark btn-sm" style="border-radius: 20px; font-size: 12px; padding: 4px 12px; white-space: nowrap;">
+                        Quản trị
+                    </a>
+                `;
+            }
+        } 
+
+        else {
+            if (navCartIcon) navCartIcon.style.display = 'inline-block';
+            if (userNameSpan) {
+                userNameSpan.style.display = 'inline-block';
+                userNameSpan.innerHTML = `<span class="fw-bold text-primary">Hi, ${currentUser.name}</span>`;
+            }
         }
-        if(logoutBtn) {
+
+        if (logoutBtn) {
             logoutBtn.style.display = 'inline-block';
-            logoutBtn.addEventListener('click', (e) => {
+            const newLogoutBtn = logoutBtn.cloneNode(true);
+            logoutBtn.parentNode.replaceChild(newLogoutBtn, logoutBtn);
+
+            newLogoutBtn.addEventListener('click', (e) => {
                 e.preventDefault();
-                if(confirm('Bạn có chắc muốn đăng xuất?')) {
+                if (confirm('Bạn có chắc muốn đăng xuất?')) {
                     localStorage.removeItem('nk_currentUser');
-                    window.location.reload();
+                    window.location.href = 'index.html'; 
                 }
             });
         }
+    } else {
+        if (navCartIcon) navCartIcon.style.display = 'inline-block';
     }
 }
