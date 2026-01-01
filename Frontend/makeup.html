@@ -14,7 +14,7 @@
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/home.css" />
-    <link rel="stylesheet" href="css/makeup.css" /> 
+    <link rel="stylesheet" href="css/makeup.css" />
 </head>
 
 <body>
@@ -50,9 +50,9 @@
                         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count" style="display: none;">0</span>
                     </a>
                     <div id="user-section">
-                         <a href="login.html" id="login-btn" class="text-dark"><i class="fa-solid fa-user"></i></a>
-                         <span id="user-name" class="fw-bold small text-primary" style="display: none;"></span>
-                         <a href="#" id="logout-btn" class="text-danger small" style="display: none;" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></a>
+                        <a href="login.html" id="login-btn" class="text-dark"><i class="fa-solid fa-user"></i></a>
+                        <span id="user-name" class="fw-bold small text-primary" style="display: none;"></span>
+                        <a href="#" id="logout-btn" class="text-danger small" style="display: none;" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></a>
                     </div>
                 </div>
             </div>
@@ -74,9 +74,8 @@
                 <span class="badge bg-danger mb-2">HOT TREND 2025</span>
                 <h3 class="font-playfair display-6">Son Lì Giordani Gold</h3>
                 <p class="text-muted">Dòng son cao cấp với kết cấu satin mềm mượt, lên màu chuẩn chỉ sau một lần lướt.</p>
-                <div class="countdown d-flex gap-3 mb-4" id="countdown">
-                    </div>
-                <a href="#" class="btn btn-dark rounded-0">KHÁM PHÁ NGAY</a>
+                <div class="countdown d-flex gap-3 mb-4" id="countdown"></div>
+                <a href="#shop-now" class="btn btn-dark rounded-0">KHÁM PHÁ NGAY</a>
             </div>
             <div class="col-md-6">
                 <img src="assets/Son môi bán lì Giordani Gold Iconic Satin Lipstick SPF 15.png " alt="Hot Deal" class="img-fluid w-100 object-fit-cover" style="max-height: 400px;">
@@ -92,175 +91,35 @@
                         <div class="makeup-filter p-4 border rounded mb-4">
                             <h5 class="font-playfair mb-3">Danh Mục Makeup</h5>
                             <ul class="list-unstyled category-list">
-                                <li><a href="#" class="active"><i class="fa-solid fa-chevron-right me-2"></i>Tất cả</a></li>
-                                <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Son Môi (Lipstick)</a></li>
-                                <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Phấn Nền (Foundation)</a></li>
-                                <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Trang Điểm Mắt</a></li>
-                                <li><a href="#"><i class="fa-solid fa-chevron-right me-2"></i>Dụng Cụ & Cọ</a></li>
+                                <li><a href="#" class="active" data-category="Tất cả"><i class="fa-solid fa-chevron-right me-2"></i>Tất cả</a></li>
+                                <li><a href="#" data-category="Son Môi"><i class="fa-solid fa-chevron-right me-2"></i>Son Môi (Lipstick)</a></li>
+                                <li><a href="#" data-category="Phấn Nền"><i class="fa-solid fa-chevron-right me-2"></i>Phấn Nền (Foundation)</a></li>
+                                <li><a href="#" data-category="Trang Điểm Mắt"><i class="fa-solid fa-chevron-right me-2"></i>Trang Điểm Mắt</a></li>
+                                <li><a href="#" data-category="Dụng Cụ"><i class="fa-solid fa-chevron-right me-2"></i>Dụng Cụ & Cọ</a></li>
                             </ul>
-                        </div>
-                        
-                        <div class="banner-sidebar position-relative rounded overflow-hidden text-white text-center">
-                            <img src="https://images.unsplash.com/photo-1522335789203-abd652327ed8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="img-fluid brightness-50" alt="Banner">
-                            <div class="position-absolute top-50 start-50 translate-middle w-100 p-3">
-                                <h5>Tư Vấn Makeup</h5>
-                                <p class="small">Nhận tư vấn miễn phí từ chuyên gia</p>
-                                <button class="btn btn-sm btn-light">Chat Ngay</button>
-                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-lg-9">
                     <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h3 class="font-playfair m-0">Sản Phẩm Mới Nhất</h3>
-                        <div class="dropdown">
-                            <button class="btn btn-outline-secondary dropdown-toggle btn-sm" type="button" data-bs-toggle="dropdown">
-                                Sắp xếp
+                        <h3 class="font-playfair m-0">Sản Phẩm</h3>
+                        <div class="dropdown custom-sort-dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle btn-sm" type="button" data-bs-toggle="dropdown" id="sortLabelBtn">
+                                Sắp xếp: Mới nhất
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="#">Mới nhất</a></li>
-                                <li><a class="dropdown-item" href="#">Giá tăng dần</a></li>
-                                <li><a class="dropdown-item" href="#">Giá giảm dần</a></li>
+                                <li><a class="dropdown-item active" href="#" onclick="handleSort('newest', this, event)">Mới nhất</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="handleSort('price-asc', this, event)">Giá tăng dần</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="handleSort('price-desc', this, event)">Giá giảm dần</a></li>
                             </ul>
                         </div>
                     </div>
 
-                    <div class="row g-4">
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card-makeup card h-100 border-0 shadow-hover">
-                                <div class="card-img-top position-relative overflow-hidden">
-                                    <img src="assets/Son lì The One Colour Unlimited Matte Lipstick.png" class="img-fluid product-image" alt="Son lì The One">
-                                    <div class="overlay-actions">
-                                        <button class="btn-action quick-view" data-id="1" data-name="Son lì The One Colour Unlimited Matte" data-price="320.000₫" data-img="assets/Son lì The One Colour Unlimited Matte Lipstick.png"><i class="fa-regular fa-eye"></i></button>
-                                        <button class="btn-action add-cart"><i class="fa-solid fa-cart-plus"></i></button>
-                                    </div>
-                                    <div class="badges">
-                                        <span class="badge bg-danger">-20%</span>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center">
-                                    <div class="color-swatches d-flex justify-content-center gap-1 mb-2">
-                                        <span class="swatch active" style="background-color: #D32F2F;"></span>
-                                        <span class="swatch" style="background-color: #E91E63;"></span>
-                                        <span class="swatch" style="background-color: #795548;"></span>
-                                    </div>
-                                    <h6 class="card-title"><a href="#">Son lì The One Colour Unlimited Matte</a></h6>
-                                    <div class="price-group">
-                                        <span class="fw-bold text-primary">320.000₫</span>
-                                        <span class="text-decoration-line-through text-muted small">400.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="row g-4" id="makeup-products-container"></div>
 
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card-makeup card h-100 border-0 shadow-hover">
-                                <div class="card-img-top position-relative overflow-hidden">
-                                    <img src="assets/Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection.png" class="img-fluid product-image" alt="Kem nền">
-                                    <div class="overlay-actions">
-                                        <button class="btn-action quick-view" data-id="2" data-name="Kem nền Giordani Gold Serum Boost" data-price="720.000₫" data-img="assets/Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection.png"><i class="fa-regular fa-eye"></i></button>
-                                        <button class="btn-action add-cart"><i class="fa-solid fa-cart-plus"></i></button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center">
-                                    <div class="color-swatches d-flex justify-content-center gap-1 mb-2">
-                                        <span class="swatch active" style="background-color: #F5E0C3;"></span>
-                                        <span class="swatch" style="background-color: #E0C09E;"></span>
-                                    </div>
-                                    <h6 class="card-title"><a href="#">Kem nền Giordani Gold Serum Boost</a></h6>
-                                    <div class="price-group">
-                                        <span class="fw-bold text-primary">720.000₫</span>
-                                        <span class="text-decoration-line-through text-muted small">900.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card-makeup card h-100 border-0 shadow-hover">
-                                <div class="card-img-top position-relative overflow-hidden">
-                                    <img src="assets/Phấn phủ Giordani Gold Serum Infused Pressed Powder.png" class="img-fluid product-image" alt="Phấn phủ">
-                                    <div class="overlay-actions">
-                                        <button class="btn-action quick-view" data-id="3" data-name="Phấn phủ Giordani Gold Serum Infused" data-price="680.000₫" data-img="assets/Phấn phủ Giordani Gold Serum Infused Pressed Powder.png"><i class="fa-regular fa-eye"></i></button>
-                                        <button class="btn-action add-cart"><i class="fa-solid fa-cart-plus"></i></button>
-                                    </div>
-                                    <div class="badges">
-                                        <span class="badge bg-warning text-dark">Bán chạy</span>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center">
-                                    <h6 class="card-title mt-3"><a href="#">Phấn phủ Giordani Gold Serum Infused</a></h6>
-                                    <div class="price-group">
-                                        <span class="fw-bold text-primary">680.000₫</span>
-                                        <span class="text-decoration-line-through text-muted small">800.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card-makeup card h-100 border-0 shadow-hover">
-                                <div class="card-img-top position-relative overflow-hidden">
-                                    <img src="assets/Bút kẻ mắt nước The One Eyeliner Stylo Waterproof.png" class="img-fluid product-image" alt="Kẻ mắt">
-                                    <div class="overlay-actions">
-                                        <button class="btn-action quick-view" data-id="4" data-name="Bút kẻ mắt nước The One Waterproof" data-price="220.000₫" data-img="assets/Bút kẻ mắt nước The One Eyeliner Stylo Waterproof.png"><i class="fa-regular fa-eye"></i></button>
-                                        <button class="btn-action add-cart"><i class="fa-solid fa-cart-plus"></i></button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center">
-                                    <h6 class="card-title mt-3"><a href="#">Bút kẻ mắt nước The One Waterproof</a></h6>
-                                    <div class="price-group">
-                                        <span class="fw-bold text-primary">220.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card-makeup card h-100 border-0 shadow-hover">
-                                <div class="card-img-top position-relative overflow-hidden">
-                                    <img src="assets/Cọ trang điểm chân mày 2 đầu The One Dual Eyebrow Brush.png" class="img-fluid product-image" alt="Cọ trang điểm">
-                                    <div class="overlay-actions">
-                                        <button class="btn-action quick-view" data-id="5" data-name="Cọ chân mày 2 đầu The One" data-price="380.000₫" data-img="assets/Cọ trang điểm chân mày 2 đầu The One Dual Eyebrow Brush.png"><i class="fa-regular fa-eye"></i></button>
-                                        <button class="btn-action add-cart"><i class="fa-solid fa-cart-plus"></i></button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center">
-                                    <h6 class="card-title mt-3"><a href="#">Cọ chân mày 2 đầu The One</a></h6>
-                                    <div class="price-group">
-                                        <span class="fw-bold text-primary">380.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                         <div class="col-md-4 col-sm-6">
-                            <div class="product-card-makeup card h-100 border-0 shadow-hover">
-                                <div class="card-img-top position-relative overflow-hidden">
-                                    <img src="assets/Kem che khuyết điểm cân bằng độ ẩm The One Everlasting Sync.png" class="img-fluid product-image" alt="Che khuyết điểm">
-                                    <div class="overlay-actions">
-                                        <button class="btn-action quick-view" data-id="6" data-name="Che khuyết điểm The One Everlasting" data-price="560.000₫" data-img="assets/Kem che khuyết điểm cân bằng độ ẩm The One Everlasting Sync.png"><i class="fa-regular fa-eye"></i></button>
-                                        <button class="btn-action add-cart"><i class="fa-solid fa-cart-plus"></i></button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center">
-                                    <h6 class="card-title mt-3"><a href="#">Che khuyết điểm The One Everlasting</a></h6>
-                                    <div class="price-group">
-                                        <span class="fw-bold text-primary">560.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                    
                     <nav class="mt-5">
-                        <ul class="pagination justify-content-center">
-                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
-                            <li class="page-item"><a class="page-link" href="#">2</a></li>
-                            <li class="page-item"><a class="page-link" href="#"><i class="fa-solid fa-arrow-right"></i></a></li>
-                        </ul>
+                        <ul class="pagination justify-content-center" id="makeup-pagination"></ul>
                     </nav>
                 </div>
             </div>
@@ -338,19 +197,34 @@
 
     <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content rounded-0">
-                <div class="modal-body pb-5">
+            <div class="modal-content rounded-0 border-0 p-3">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-0">
                     <div class="row">
-                        <div class="col-md-6">
-                            <img id="qv-img" src="" class="img-fluid" alt="Product">
+                        <div class="col-md-6 d-flex align-items-center justify-content-center bg-light rounded">
+                            <img id="qv-img" src="" class="img-fluid" alt="Product" style="max-height: 350px;">
                         </div>
-                        <div class="col-md-6 pt-3">
-                            <button type="button" class="btn-close float-end" data-bs-dismiss="modal"></button>
-                            <h4 id="qv-name" class="font-playfair fw-bold mt-4"></h4>
-                            <h3 id="qv-price" class="text-primary"></h3>
-                            <p class="text-muted mt-3">Sản phẩm trang điểm chính hãng từ NK-Beauty. Giúp bạn tự tin tỏa sáng với vẻ đẹp tự nhiên.</p>
-                            <div class="d-grid gap-2 mt-4">
-                                <button class="btn btn-dark" id="modal-add-to-cart-btn">THÊM VÀO GIỎ</button>
+                        <div class="col-md-6 ps-md-4 mt-3 mt-md-0 d-flex flex-column justify-content-center">
+                            <h3 id="qv-name" class="font-playfair fw-bold mb-2"></h3>
+                            <div class="text-warning mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                <span class="text-muted ms-2 small">(15 đánh giá)</span>
+                            </div>
+                            <h2 id="qv-price" class="text-danger fw-bold mb-3" style="font-family: 'Lora', serif; color: #E91E63 !important;"></h2>
+                            <p class="text-muted small">Sản phẩm chính hãng từ NK-Beauty. Công thức dịu nhẹ, an toàn cho mọi loại da, mang lại vẻ đẹp tự nhiên và rạng rỡ.</p>
+                            
+                            <div class="d-flex align-items-center gap-3 mt-4">
+                                <input type="number" id="qv-quantity" class="form-control text-center border-secondary" value="1" min="1" style="width: 70px; height: 45px;">
+                                <button class="btn btn-danger flex-grow-1 fw-bold" id="modal-add-to-cart-btn" style="background-color: #E91E63; border: none; height: 45px;">
+                                    <i class="fa-solid fa-cart-shopping me-2"></i> THÊM VÀO GIỎ
+                                </button>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-top small text-muted">
+                                <p class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Còn hàng</p>
+                                <p class="mb-1"><i class="fa-solid fa-truck-fast me-2"></i>Giao hàng 2-4 ngày</p>
                             </div>
                         </div>
                     </div>
@@ -359,11 +233,11 @@
         </div>
     </div>
 
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div id="cartToast" class="toast align-items-center text-bg-primary border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+        <div id="cartToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #333;">
             <div class="d-flex">
                 <div class="toast-body">
-                    <i class="fa-solid fa-bag-shopping me-2"></i> Đã thêm vào giỏ hàng!
+                    <i class="fa-solid fa-bag-shopping me-2 text-success"></i> Đã thêm vào giỏ hàng!
                 </div>
                 <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
@@ -371,6 +245,8 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+    <script src="js/cart.js"></script>
     <script src="js/makeup.js"></script>
 </body>
+
 </html>
