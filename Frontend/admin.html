@@ -1,16 +1,115 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NK Beauty Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/admin.css">
+    <style>
+        .section-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .bg-gradient-1 {
+            background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%);
+        }
+
+        .bg-gradient-2 {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+        }
+
+        .bg-gradient-3 {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        }
+
+        .bg-gradient-4 {
+            background: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%);
+        }
+
+        .img-preview-box {
+            width: 100%;
+            height: 150px;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .img-preview-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .badge-pending {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        .badge-success {
+            background-color: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+        }
+    </style>
 </head>
+
 <body>
-    
+
     <div class="bg-animation"></div>
 
     <div class="dashboard-container">
@@ -19,11 +118,22 @@
                 <i class="fa-solid fa-gem text-gradient"></i>
                 <span>NK Luxury</span>
             </div>
-            
+
             <div class="menu">
-                <a href="#" class="menu-item active">
+                <a href="#" class="menu-item active" onclick="switchTab('products', this)">
                     <i class="fa-solid fa-box-open"></i> Kho Sản Phẩm
                 </a>
+                <a href="#" class="menu-item" onclick="switchTab('orders', this)">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> Đơn Hàng <span class="badge bg-danger ms-auto"
+                        id="pending-count" style="display:none">0</span>
+                </a>
+                <a href="#" class="menu-item" onclick="switchTab('users', this)">
+                    <i class="fa-solid fa-users"></i> Khách Hàng
+                </a>
+                <a href="#" class="menu-item" onclick="switchTab('dashboard', this)">
+                    <i class="fa-solid fa-chart-pie"></i> Thống Kê Chung
+                </a>
+                <hr style="border-color: rgba(0,0,0,0.1);">
                 <a href="index.html" class="menu-item">
                     <i class="fa-solid fa-globe"></i> Xem Website
                 </a>
@@ -42,75 +152,216 @@
         </aside>
 
         <main class="main-content">
-            <header class="glass-header glass-effect">
-                <h2>Quản Lý Sản Phẩm</h2>
-                <button class="btn-gradient shadow-pulse" data-bs-toggle="modal" data-bs-target="#productModal" onclick="resetForm()">
-                    <i class="fa-solid fa-plus"></i> Thêm Mới
-                </button>
-            </header>
 
-            <div class="table-container glass-effect">
-                <table class="table table-borderless align-middle custom-table">
-                    <thead>
-                        <tr>
-                            <th width="10%">Ảnh</th>
-                            <th width="25%">Tên Sản Phẩm</th>
-                            <th width="20%">Giá Bán</th>
-                            <th width="20%">Danh Mục</th>
-                            <th width="25%" class="text-center">Hành Động</th>
-                        </tr>
-                    </thead>
-                    <tbody id="productTableBody">
-                        </tbody>
-                </table>
+            <div id="products-section" class="section-content active">
+                <header class="glass-header glass-effect">
+                    <h2>Quản Lý Sản Phẩm</h2>
+                    <button class="btn-gradient shadow-pulse" onclick="prepareAddProduct()">
+                        <i class="fa-solid fa-plus"></i> Thêm Mới
+                    </button>
+                </header>
+
+                <div class="table-container glass-effect">
+                    <table class="table table-borderless align-middle custom-table">
+                        <thead>
+                            <tr>
+                                <th width="10%">Ảnh</th>
+                                <th width="30%">Tên Sản Phẩm</th>
+                                <th width="20%">Giá Bán</th>
+                                <th width="20%">Danh Mục</th>
+                                <th width="20%" class="text-center">Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody"></tbody>
+                    </table>
+
+                    <nav aria-label="Page navigation" class="mt-3">
+                        <ul class="pagination justify-content-center" id="productPagination">
+                        </ul>
+                    </nav>
+                </div>
             </div>
-        </main> 
+
+            <div id="orders-section" class="section-content">
+                <header class="glass-header glass-effect mb-4">
+                    <h2>Quản Lý Đơn Hàng</h2>
+                </header>
+                <div class="table-container glass-effect">
+                    <table class="table table-borderless align-middle custom-table">
+                        <thead>
+                            <tr>
+                                <th>Mã ĐH</th>
+                                <th>Khách Hàng</th>
+                                <th>Ngày Đặt</th>
+                                <th>Tổng Tiền</th>
+                                <th>Trạng Thái</th>
+                                <th class="text-center">Xử Lý</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="users-section" class="section-content">
+                <header class="glass-header glass-effect mb-4">
+                    <h2>Danh Sách Khách Hàng</h2>
+                </header>
+                <div class="table-container glass-effect">
+                    <table class="table table-borderless align-middle custom-table">
+                        <thead>
+                            <tr>
+                                <th width="10%">STT</th>
+                                <th width="30%">Họ Tên</th>
+                                <th width="30%">Email / Tài khoản</th>
+                                <th width="15%">Vai Trò</th>
+                                <th width="15%" class="text-center">Trạng Thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="dashboard-section" class="section-content">
+                <header class="glass-header glass-effect mb-4">
+                    <h2>Báo Cáo Doanh Thu</h2>
+                </header>
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div>
+                                <h6 class="text-muted small fw-bold">Tổng Sản Phẩm</h6>
+                                <h3 class="fw-bold mb-0" id="total-products">0</h3>
+                            </div>
+                            <div class="stat-icon bg-gradient-1"><i class="fa-solid fa-box"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div>
+                                <h6 class="text-muted small fw-bold">Khách Hàng</h6>
+                                <h3 class="fw-bold mb-0" id="total-users">0</h3>
+                            </div>
+                            <div class="stat-icon bg-gradient-2"><i class="fa-solid fa-users"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div>
+                                <h6 class="text-muted small fw-bold">Đơn Mới</h6>
+                                <h3 class="fw-bold mb-0 text-danger" id="total-orders-pending">0</h3>
+                            </div>
+                            <div class="stat-icon bg-gradient-4"><i class="fa-solid fa-bell"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div>
+                                <h6 class="text-muted small fw-bold">Thực Thu</h6>
+                                <h3 class="fw-bold mb-0 text-success" id="total-revenue">0đ</h3>
+                            </div>
+                            <div class="stat-icon bg-gradient-3"><i class="fa-solid fa-sack-dollar"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
     </div>
 
     <div class="modal fade" id="productModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content glass-modal">
                 <div class="modal-header border-0">
-                    <h5 class="modal-title fw-bold text-gradient">Thông Tin Sản Phẩm</h5>
+                    <h5 class="modal-title fw-bold text-gradient" id="modalTitle">Thêm Sản Phẩm Mới</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <form id="productForm">
                         <input type="hidden" id="productId">
-                        
                         <div class="mb-3">
                             <label class="form-label">Tên sản phẩm</label>
                             <input type="text" class="form-control glass-input" id="productName" required>
                         </div>
-
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Giá tiền</label>
-                                <input type="text" class="form-control glass-input" id="productPrice" required>
-                                <div class="form-text text-dark small fst-italic mt-1">
-                                    *Mẹo: Nhập <b>320</b> hệ thống tự hiểu là <b>320.000đ</b>
-                                </div>
+                                <input type="number" class="form-control glass-input" id="productPrice" required>
+                                <div class="form-text text-dark small fst-italic mt-1">*Nhập 320 = 320.000đ</div>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Danh mục</label>
                                 <select class="form-select glass-input" id="productCategory">
                                     <option value="Skincare">Chăm sóc da</option>
                                     <option value="Makeup">Trang điểm</option>
+                                    <option value="Haircare">Chăm sóc tóc</option>
                                     <option value="Perfume">Nước hoa</option>
                                     <option value="Men">Nam giới</option>
                                 </select>
                             </div>
                         </div>
-
                         <div class="mb-3">
                             <label class="form-label">Link Ảnh</label>
-                            <input type="text" class="form-control glass-input" id="productImg" placeholder="VD: assets/ten-anh.png">
+                            <input type="text" class="form-control glass-input" id="productImg"
+                                placeholder="VD: assets/anh.png" oninput="previewImage(this.value)">
+                            <div class="img-preview-box">
+                                <img id="imgPreview" src="assets/logo – Đã sửa.png" alt="Preview">
+                            </div>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer border-0">
                     <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-gradient rounded-pill px-4" onclick="saveProduct()">Lưu Lại</button>
+                    <button type="button" class="btn btn-gradient rounded-pill px-4" onclick="saveProduct()">Lưu
+                        Lại</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="orderDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered"> 
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 15px; overflow: hidden;">
+                
+                <div class="modal-header bg-gradient-primary text-white border-0" style="background: linear-gradient(45deg, #1a2a3a, #2c3e50);">
+                    <h5 class="modal-title fw-bold">
+                        <i class="fa-solid fa-receipt me-2"></i>Đơn hàng #<span id="detailOrderId"></span>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body p-4" style="background: #f8f9fa;">
+                    
+                    <div class="bg-white p-3 rounded shadow-sm mb-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1" id="detailCustomerName">Tên Khách</h6>
+                                <p class="text-muted small mb-0" id="detailCustomerPhone">
+                                    </p>
+                            </div>
+                            <span id="detailStatusBadge" class="badge rounded-pill bg-warning text-dark">Pending</span>
+                        </div>
+                        <div class="d-flex align-items-center text-muted small mt-2 pt-2 border-top">
+                            <i class="fa-regular fa-clock me-2"></i>
+                            <span id="detailDate">dd/mm/yyyy</span>
+                        </div>
+                    </div>
+
+                    <h6 class="text-uppercase small fw-bold text-muted mb-2 ls-1" style="font-size: 0.75rem;">Sản phẩm đặt mua</h6>
+                    <div class="bg-white rounded shadow-sm p-0 overflow-hidden mb-3" id="detailItemsBody" style="max-height: 300px; overflow-y: auto;">
+                        </div>
+
+                    <div class="d-flex justify-content-between align-items-center bg-white p-3 rounded shadow-sm border-top border-2 border-light">
+                        <span class="fw-bold text-muted">Tổng thanh toán:</span>
+                        <span class="fs-4 fw-bold text-danger" id="detailTotalMoney">0đ</span>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-0 bg-white justify-content-center p-3">
+                    <button type="button" id="btnProcessOrder" class="btn btn-success w-100 py-2 fw-bold shadow-sm rounded-pill">
+                        </button>
                 </div>
             </div>
         </div>
@@ -119,4 +370,5 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
     <script src="js/admin.js"></script>
 </body>
+
 </html>
