@@ -347,3 +347,121 @@ h2 {
         gap: 0.5rem !important; 
     }
 }
+
+
+.product-card .card-img-top {
+    width: 100%;
+    height: 250px;       
+    object-fit: contain; 
+    background-color: #f8f9fa; 
+    padding: 10px;
+}
+
+
+.product-card .content h4.h6 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 40px; 
+    line-height: 20px;
+    margin-bottom: 10px;
+}
+
+
+.product-card .thumb {
+    position: relative;
+    height: 250px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.product-actions {
+    display: flex;
+    gap: 10px; 
+    justify-content: center;
+    margin-top: 10px;
+    position: absolute;
+    bottom: 10px;
+    left: 0; 
+    width: 100%;
+    padding: 0 10px;
+    opacity: 0;        
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover .product-actions {
+    opacity: 1;
+    visibility: visible;
+    bottom: 15px;
+}
+
+
+.btn-add-cart {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-color);
+    background: white;
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+.btn-add-cart:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+
+.btn-buy-now {
+    flex: 1; 
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+.btn-buy-now:hover {
+    background: #c41852;
+    transform: translateY(-2px);
+}
+
+.product-card .thumb > a.btn-primary {
+    display: none !important;
+}
+
+
+body.admin-view .product-actions, 
+body.admin-view .btn-add-cart,
+body.admin-view .btn-buy-now,
+body.admin-view .btn-primary { 
+    display: none !important; 
+}
+
+body.admin-view .fa-cart-shopping,
+body.admin-view #cart-count {
+    display: none !important;
+}
+
+
+.admin-badge-mode {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #dc3545;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    z-index: 9999;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: none;
+}
+body.admin-view .admin-badge-mode { display: block; }
