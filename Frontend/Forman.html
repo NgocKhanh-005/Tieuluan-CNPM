@@ -8,14 +8,13 @@
     <meta name="description" content="Sản phẩm chăm sóc da, tóc và nước hoa cao cấp dành riêng cho phái mạnh.">
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/home.css" />
-    <link rel="stylesheet" href="css/Forman.css" />
+    <link rel="stylesheet" href="css/makeup.css" /> <link rel="stylesheet" href="css/Forman.css" />
 </head>
 
 <body>
@@ -49,12 +48,12 @@
                     <a href="search.html" class="text-dark"><i class="fa-solid fa-magnifying-glass"></i></a>
                     <a href="cart.html" class="text-dark position-relative">
                         <i class="fa-solid fa-cart-shopping"></i>
-                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-navy text-white" id="cart-count" style="display: none;">0</span>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-white" id="cart-count" style="display: none;">0</span>
                     </a>
                     <div id="user-section">
-                         <a href="login.html" id="login-btn" class="text-dark"><i class="fa-solid fa-user"></i></a>
-                         <span id="user-name" class="fw-bold small text-primary" style="display: none;"></span>
-                         <a href="#" id="logout-btn" class="text-danger small" style="display: none;" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></a>
+                        <a href="login.html" id="login-btn" class="text-dark"><i class="fa-solid fa-user"></i></a>
+                        <span id="user-name" class="fw-bold small text-primary" style="display: none;"></span>
+                        <a href="#" id="logout-btn" class="text-danger small" style="display: none;" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></a>
                     </div>
                 </div>
             </div>
@@ -67,7 +66,7 @@
             <h5 class="text-uppercase ls-3 text-gold mb-3">NK-Beauty For Men</h5>
             <h1 class="display-3 fw-bold font-playfair mb-4">ĐẲNG CẤP PHÁI MẠNH</h1>
             <p class="lead opacity-75 mb-5 mx-auto" style="max-width: 700px;">
-                Chăm sóc toàn diện từ làn da đến mái tóc với bộ sưu tập chuyên biệt dành cho nam giới. Mạnh mẽ, lôi cuốn và đầy bản lĩnh.
+                Chăm sóc toàn diện từ làn da đến mái tóc với bộ sưu tập chuyên biệt dành cho nam giới.
             </p>
             <a href="#collection" class="btn btn-gold px-5 py-3 fw-bold rounded-0">KHÁM PHÁ NGAY</a>
         </div>
@@ -78,24 +77,26 @@
             <div class="row">
                 <div class="col-lg-3 d-none d-lg-block">
                     <div class="sticky-top" style="top: 100px;">
-                        <div class="filter-box bg-white p-4 shadow-sm border-top-navy">
+                        
+                        <div class="filter-box bg-white p-4 shadow-sm border-top-navy mb-4">
                             <h5 class="font-playfair fw-bold mb-4">DANH MỤC</h5>
-                            <ul class="list-unstyled filter-list">
-                                <li><a href="#" class="active d-flex justify-content-between">Tất cả <span>(12)</span></a></li>
-                                <li><a href="#" class="d-flex justify-content-between">Chăm sóc da mặt <span>(4)</span></a></li>
-                                <li><a href="#" class="d-flex justify-content-between">Tóc & Da đầu <span>(3)</span></a></li>
-                                <li><a href="#" class="d-flex justify-content-between">Cạo râu <span>(3)</span></a></li>
-                                <li><a href="#" class="d-flex justify-content-between">Nước hoa nam <span>(2)</span></a></li>
+                            <ul class="list-unstyled category-list">
+                                <li><a href="#" class="active d-flex justify-content-between" data-category="Tất cả">Tất cả</a></li>
+                                <li><a href="#" class="d-flex justify-content-between" data-category="Chăm sóc da">Chăm sóc da mặt</a></li>
+                                <li><a href="#" class="d-flex justify-content-between" data-category="Tóc">Tóc & Da đầu</a></li>
+                                <li><a href="#" class="d-flex justify-content-between" data-category="Cạo râu">Cạo râu</a></li>
+                                <li><a href="#" class="d-flex justify-content-between" data-category="Nước hoa">Nước hoa nam</a></li>
                             </ul>
                         </div>
 
-                        <div class="filter-box bg-white p-4 shadow-sm mt-4 border-top-navy">
+                        <div class="filter-box bg-white p-4 shadow-sm border-top-navy">
                             <h5 class="font-playfair fw-bold mb-4">KHOẢNG GIÁ</h5>
-                            <input type="range" class="form-range" id="priceRange" min="0" max="2000000" step="50000">
+                            <input type="range" class="form-range" id="priceRange" min="0" max="2000000" step="50000" value="2000000">
                             <div class="d-flex justify-content-between fw-bold text-navy mt-2">
                                 <span>0đ</span>
                                 <span id="priceValue">2.000.000đ</span>
                             </div>
+                            <button class="btn btn-dark w-100 mt-3 rounded-0" id="applyPriceBtn">ÁP DỤNG</button>
                         </div>
                     </div>
                 </div>
@@ -103,189 +104,25 @@
                 <div class="col-lg-9">
                     <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
                         <h3 class="font-playfair m-0 fw-bold text-navy">Sản Phẩm Đề Xuất</h3>
-                        <select class="form-select w-auto border-0 bg-white shadow-sm fw-bold text-muted">
-                            <option selected>Mới nhất</option>
-                            <option value="1">Giá thấp đến cao</option>
-                            <option value="2">Giá cao đến thấp</option>
-                            <option value="3">Bán chạy nhất</option>
-                        </select>
+                        
+                        <div class="dropdown custom-sort-dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle btn-sm rounded-0" type="button" data-bs-toggle="dropdown" id="sortLabelBtn">
+                                Sắp xếp: Mới nhất
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end rounded-0">
+                                <li><a class="dropdown-item active" href="#" onclick="handleSort('newest', this, event)">Mới nhất</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="handleSort('price-asc', this, event)">Giá tăng dần</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="handleSort('price-desc', this, event)">Giá giảm dần</a></li>
+                            </ul>
+                        </div>
                     </div>
 
-                    <div class="row g-4">
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card-forman card h-100 border-0 bg-white shadow-sm">
-                                <div class="card-img-container position-relative overflow-hidden p-4">
-                                    <span class="badge bg-danger position-absolute top-0 start-0 m-3 px-3 py-2 rounded-0">-25%</span>
-                                    <img src="assets/Nam/Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam.png" class="img-fluid product-img" alt="Bọt rửa mặt">
-                                    <div class="overlay-actions d-flex justify-content-center gap-2">
-                                        <button class="btn btn-navy-outline rounded-circle quick-view"
-                                            data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                            data-id="1"
-                                            data-img="assets/Nam/Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam.png"
-                                            data-name="Bọt rửa mặt & cạo râu North For Men"
-                                            data-price="600.000₫">
-                                            <i class="fa-regular fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-navy-filled rounded-circle add-cart">
-                                            <i class="fa-solid fa-cart-plus"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1 ls-1">Chăm sóc da</div>
-                                    <h6 class="card-title font-playfair fw-bold">
-                                        <a href="#" class="text-navy text-decoration-none">Bọt rửa mặt North For Men</a></h6>
-                                    <div class="price-wrapper mt-2">
-                                        <span class="text-navy fw-bold fs-5">600.000₫</span>
-                                        <span class="text-muted text-decoration-line-through small ms-2">800.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="row g-4" id="forman-products-container">
                         </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card-forman card h-100 border-0 bg-white shadow-sm">
-                                <div class="card-img-container position-relative overflow-hidden p-4">
-                                    <img src="assets/Nam/Dầu gội ngăn ngừa vảy gàu DUOLOGI Anti-Flake Purifying Shampoo.png" class="img-fluid product-img" alt="Dầu gội">
-                                    <div class="overlay-actions d-flex justify-content-center gap-2">
-                                        <button class="btn btn-navy-outline rounded-circle quick-view"
-                                            data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                            data-id="2"
-                                            data-img="assets/Nam/Dầu gội ngăn ngừa vảy gàu DUOLOGI Anti-Flake Purifying Shampoo.png"
-                                            data-name="Dầu gội ngăn ngừa gàu DUOLOGI"
-                                            data-price="600.000₫">
-                                            <i class="fa-regular fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-navy-filled rounded-circle add-cart">
-                                            <i class="fa-solid fa-cart-plus"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1 ls-1">Tóc & Da đầu</div>
-                                    <h6 class="card-title font-playfair fw-bold"><a href="#" class="text-navy text-decoration-none">Dầu gội DUOLOGI Anti-Flake</a></h6>
-                                    <div class="price-wrapper mt-2">
-                                        <span class="text-navy fw-bold fs-5">600.000₫</span>
-                                        <span class="text-muted text-decoration-line-through small ms-2">800.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card-forman card h-100 border-0 bg-white shadow-sm">
-                                <div class="card-img-container position-relative overflow-hidden p-4">
-                                    <span class="badge bg-gold text-dark position-absolute top-0 start-0 m-3 px-3 py-2 rounded-0">Hot</span>
-                                    <img src="assets/Nam/Gel dưỡng ẩm North For Men Subzero 2-in-1 Moisturising Gel.png" class="img-fluid product-img" alt="Gel dưỡng ẩm">
-                                    <div class="overlay-actions d-flex justify-content-center gap-2">
-                                        <button class="btn btn-navy-outline rounded-circle quick-view"
-                                            data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                            data-id="3"
-                                            data-img="assets/Nam/Gel dưỡng ẩm North For Men Subzero 2-in-1 Moisturising Gel.png"
-                                            data-name="Gel dưỡng ẩm North For Men"
-                                            data-price="380.000₫">
-                                            <i class="fa-regular fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-navy-filled rounded-circle add-cart">
-                                            <i class="fa-solid fa-cart-plus"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1 ls-1">Dưỡng da</div>
-                                    <h6 class="card-title font-playfair fw-bold"><a href="#" class="text-navy text-decoration-none">Gel dưỡng ẩm North For Men</a></h6>
-                                    <div class="price-wrapper mt-2">
-                                        <span class="text-navy fw-bold fs-5">380.000₫</span>
-                                        <span class="text-muted text-decoration-line-through small ms-2">420.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card-forman card h-100 border-0 bg-white shadow-sm">
-                                <div class="card-img-container position-relative overflow-hidden p-4">
-                                    <span class="badge bg-dark text-white position-absolute top-0 start-0 m-3 px-3 py-2 rounded-0">-20%</span>
-                                    <img src="assets/Nam/Gel rửa mặt & cạo râu North For Men Sensitive Protect Shaving & Cleansing Gel.png" class="img-fluid product-img" alt="Gel rửa mặt">
-                                    <div class="overlay-actions d-flex justify-content-center gap-2">
-                                        <button class="btn btn-navy-outline rounded-circle quick-view"
-                                            data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                            data-id="4"
-                                            data-img="assets/Nam/Gel rửa mặt & cạo râu North For Men Sensitive Protect Shaving & Cleansing Gel.png"
-                                            data-name="Gel rửa mặt North For Men Sensitive"
-                                            data-price="210.000₫">
-                                            <i class="fa-regular fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-navy-filled rounded-circle add-cart">
-                                            <i class="fa-solid fa-cart-plus"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1 ls-1">Sữa rửa mặt</div>
-                                    <h6 class="card-title font-playfair fw-bold"><a href="#" class="text-navy text-decoration-none">Gel rửa mặt Sensitive</a></h6>
-                                    <div class="price-wrapper mt-2">
-                                        <span class="text-navy fw-bold fs-5">210.000₫</span>
-                                        <span class="text-muted text-decoration-line-through small ms-2">260.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card-forman card h-100 border-0 bg-white shadow-sm">
-                                <div class="card-img-container position-relative overflow-hidden p-4">
-                                    <img src="assets/Nước hoa nam Eclat Homme Eau de Toilette.png" class="img-fluid product-img" alt="Eclat Homme">
-                                    <div class="overlay-actions d-flex justify-content-center gap-2">
-                                        <button class="btn btn-navy-outline rounded-circle quick-view"
-                                            data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                            data-id="5"
-                                            data-img="assets/Nước hoa nam Eclat Homme Eau de Toilette.png"
-                                            data-name="Nước hoa Eclat Homme"
-                                            data-price="600.000₫">
-                                            <i class="fa-regular fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-navy-filled rounded-circle add-cart">
-                                            <i class="fa-solid fa-cart-plus"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1 ls-1">Nước hoa</div>
-                                    <h6 class="card-title font-playfair fw-bold"><a href="#" class="text-navy text-decoration-none">Eclat Homme EDT</a></h6>
-                                    <div class="price-wrapper mt-2">
-                                        <span class="text-navy fw-bold fs-5">600.000₫</span>
-                                        <span class="text-muted text-decoration-line-through small ms-2">800.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card-forman card h-100 border-0 bg-white shadow-sm">
-                                <div class="card-img-container position-relative overflow-hidden p-4">
-                                    <div class="d-flex align-items-center justify-content-center h-100 bg-light rounded text-muted">
-                                        <i class="fa-solid fa-box-open fa-3x opacity-50"></i>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1 ls-1">Sắp ra mắt</div>
-                                    <h6 class="card-title font-playfair fw-bold"><a href="#" class="text-navy text-decoration-none">Combo Chăm Sóc Toàn Diện</a></h6>
-                                    <div class="price-wrapper mt-2">
-                                        <span class="text-navy fw-bold fs-5">Coming Soon</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
 
                     <nav class="mt-5">
-                        <ul class="pagination justify-content-center">
-                            <li class="page-item active"><a class="page-link rounded-circle mx-1 border-0" href="#">1</a></li>
-                            <li class="page-item"><a class="page-link rounded-circle mx-1 border-0" href="#">2</a></li>
-                            <li class="page-item"><a class="page-link rounded-circle mx-1 border-0" href="#"><i class="fa-solid fa-arrow-right"></i></a></li>
-                        </ul>
+                        <ul class="pagination justify-content-center" id="forman-pagination">
+                            </ul>
                     </nav>
                 </div>
             </div>
@@ -325,23 +162,34 @@
 
     <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content rounded-0 border-0 shadow-lg">
-                <div class="modal-body p-0">
-                    <div class="row g-0">
-                        <div class="col-md-6 bg-light d-flex align-items-center justify-content-center p-5">
-                            <img id="qv-img" src="" class="img-fluid mix-blend-multiply" alt="Product" style="max-height: 350px;">
+            <div class="modal-content rounded-0 border-0 p-3">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <div class="row">
+                        <div class="col-md-6 d-flex align-items-center justify-content-center bg-light rounded">
+                            <img id="qv-img" src="" class="img-fluid" alt="Product" style="max-height: 350px;">
                         </div>
-                        <div class="col-md-6 p-5 position-relative">
-                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button>
-                            <span class="text-gold fw-bold small text-uppercase ls-2">Forman</span>
-                            <h3 id="qv-name" class="font-playfair fw-bold mt-2 mb-3 display-6" style="font-size: 1.8rem;"></h3>
-                            <h2 id="qv-price" class="text-navy fw-bold mb-4"></h2>
-                            <p class="text-muted small mb-4 lh-lg">Công nghệ tiên tiến dành riêng cho làn da nam giới. Làm sạch sâu, kiểm soát dầu nhờn và mang lại cảm giác sảng khoái tức thì.</p>
+                        <div class="col-md-6 ps-md-4 mt-3 mt-md-0 d-flex flex-column justify-content-center">
+                            <h3 id="qv-name" class="font-playfair fw-bold mb-2"></h3>
+                            <div class="text-warning mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                <span class="text-muted ms-2 small">(15 đánh giá)</span>
+                            </div>
+                            <h2 id="qv-price" class="text-danger fw-bold mb-3" style="font-family: 'Lora', serif; color: #D32F2F !important;"></h2>
+                            <p class="text-muted small">Sản phẩm chính hãng từ NK-Beauty. Giúp bạn tự tin và tỏa sáng với vẻ đẹp nam tính.</p>
                             
-                            <div class="d-grid gap-2">
-                                <button class="btn btn-navy-filled rounded-0 py-3 text-uppercase fw-bold ls-1" id="modal-add-to-cart-btn">
-                                    Thêm Vào Giỏ
+                            <div class="d-flex align-items-center gap-3 mt-4">
+                                <input type="number" id="qv-quantity" class="form-control text-center border-secondary" value="1" min="1" style="width: 70px; height: 45px;">
+                                <button class="btn btn-danger flex-grow-1 fw-bold" id="modal-add-to-cart-btn" style="height: 45px; background-color: #D32F2F; border: none;">
+                                    <i class="fa-solid fa-cart-shopping me-2"></i> THÊM VÀO GIỎ
                                 </button>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-top small text-muted">
+                                <p class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Còn hàng</p>
+                                <p class="mb-1"><i class="fa-solid fa-truck-fast me-2"></i>Giao hàng 2-4 ngày</p>
                             </div>
                         </div>
                     </div>
@@ -350,11 +198,11 @@
         </div>
     </div>
 
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div id="cartToast" class="toast align-items-center text-white border-0 rounded-0" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #1a2a3a;">
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+        <div id="cartToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #333;">
             <div class="d-flex">
                 <div class="toast-body">
-                    <i class="fa-solid fa-circle-check text-gold me-2"></i> <span class="fw-bold text-gold">Thành công!</span> Đã thêm vào giỏ hàng.
+                    <i class="fa-solid fa-bag-shopping me-2 text-success"></i> Đã thêm vào giỏ hàng!
                 </div>
                 <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
@@ -362,6 +210,8 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+    <script src="js/cart.js"></script>
     <script src="js/Forman.js"></script>
 </body>
+
 </html>
