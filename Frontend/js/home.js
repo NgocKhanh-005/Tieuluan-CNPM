@@ -1,4 +1,5 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
+
     if (document.querySelector('.slide')) {
         var swiper = new Swiper(".slide", {
             slidesPerView: 1,
@@ -7,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
             effect: "slide",
             speed: 800,
             autoplay: {
-                delay: 1500,
+                delay: 2500,
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
             },
@@ -22,74 +23,102 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    const currentUser = JSON.parse(localStorage.getItem('nk_currentUser'));
+    checkUserAndAdminMode();
+
+    renderAdminProducts();
+
+    if (typeof updateCartBadge === 'function') {
+        updateCartBadge();
+    }
     
+
+    autoPopulateAllTab();
+});
+
+function checkUserAndAdminMode() {
+    const currentUser = JSON.parse(localStorage.getItem('nk_currentUser'));
     const loginBtn = document.getElementById('login-btn');
     const userNameSpan = document.getElementById('user-name');
     const logoutBtn = document.getElementById('logout-btn');
 
     if (currentUser && loginBtn) {
-        loginBtn.style.display = 'none'; 
-        
+        loginBtn.style.display = 'none';
+
         userNameSpan.style.display = 'flex';
         userNameSpan.style.alignItems = 'center';
-        userNameSpan.style.whiteSpace = 'nowrap'; 
+        userNameSpan.style.whiteSpace = 'nowrap';
+        
         let roleHtml = '';
+
         if (currentUser.role === 'admin') {
+
+            document.body.classList.add('admin-view');
+
+
+            const badge = document.createElement('div');
+            badge.className = 'admin-badge-mode'; 
+            badge.innerHTML = '<i class="fa-solid fa-user-shield"></i> Chế độ Xem của Admin';
+            document.body.appendChild(badge);
+
+
             roleHtml = `
                 <i class="fa-solid fa-crown text-warning ms-1"></i>
                 <a href="admin.html" class="badge bg-dark text-white text-decoration-none ms-2" style="font-size: 0.7rem; padding: 5px 8px;">
                     <i class="fa-solid fa-gear"></i> Quản trị
                 </a>
             `;
-        }
-        
-        userNameSpan.innerHTML = `Hi, ${currentUser.name} ${roleHtml}`;
+            userNameSpan.innerHTML = `Hi, Admin ${roleHtml}`;
+        } else {
 
-        logoutBtn.style.display = 'inline-block';
-        logoutBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            if(confirm('Bạn có chắc muốn đăng xuất?')) {
-                localStorage.removeItem('nk_currentUser');
-                window.location.href = 'index.html';
-            }
-        });
-    }
-    renderAdminProducts();
-    const buyButtons = document.querySelectorAll('.product-card .btn-primary');
-    buyButtons.forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            if(this.innerText.toUpperCase().includes("MUA NGAY")) {
-                e.preventDefault(); 
-                addToCartFromIndex(this);
-            }
-        });
-    });
-    document.addEventListener('click', function(e) {
-        if (e.target && e.target.classList.contains('btn-buy-dynamic')) {
-            e.preventDefault();
-            addToCartFromIndex(e.target);
+            userNameSpan.innerHTML = `Hi, ${currentUser.name}`;
         }
-    });
 
-    if (typeof updateCartBadge === 'function') {
-        updateCartBadge();
+        if (logoutBtn) {
+            logoutBtn.style.display = 'inline-block';
+            logoutBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (confirm('Bạn có chắc muốn đăng xuất?')) {
+                    localStorage.removeItem('nk_currentUser');
+                    window.location.href = 'index.html';
+                }
+            });
+        }
     }
-});
+}
+
+
 
 function renderAdminProducts() {
     const container = document.getElementById('dynamic-products-container');
-    if (!container) return; 
+    if (!container) return;
+    
     const products = JSON.parse(localStorage.getItem('nk_products')) || [];
-    products.reverse().forEach(p => {
+
+    const maxItems = 8; 
+
+
+    const limitedProducts = [...products].reverse().slice(0, maxItems);
+
+    limitedProducts.forEach(p => {
         const priceVND = new Intl.NumberFormat('vi-VN').format(p.price) + 'đ';
         const oldPrice = new Intl.NumberFormat('vi-VN').format(p.price * 1.2) + 'đ';
+        
         const html = `
-            <div class="col-12 col-md-3">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                 <div class="card product-card h-100">
                     <div class="thumb position-relative">
                         <img src="${p.img}" alt="${p.name}" loading="lazy" class="card-img-top" onerror="this.src='assets/logo – Đã sửa.png'">
                         <div class="sale bg-danger">NEW</div>
+                        
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="handleProductClick(this, false)" title="Thêm vào giỏ">
+                                <i class="fa-solid fa-cart-plus"></i>
+                            </button>
+                            <button class="btn-buy-now" onclick="handleProductClick(this, true)">
+                                MUA NGAY
+                            </button>
+                        </div>
+
                         <a href="#" class="btn btn-primary btn-buy-dynamic">MUA NGAY</a>
                     </div>
                     <div class="content p-3">
@@ -110,55 +139,145 @@ function renderAdminProducts() {
                 </div>
             </div>
         `;
-        container.insertAdjacentHTML('afterbegin', html);
     });
 }
-function addToCartFromIndex(btnElement) {
-    const currentUser = localStorage.getItem('nk_currentUser');
+
+window.handleProductClick = function(btnElement, isBuyNow) {
+    const currentUser = JSON.parse(localStorage.getItem('nk_currentUser'));
+
     if (!currentUser) {
-        const check = confirm("Bạn cần đăng nhập để mua hàng.\nChuyển đến trang đăng nhập ngay?");
-        if (check) window.location.href = "login.html"; 
+        if (confirm("Bạn cần đăng nhập để mua hàng.\nChuyển đến trang đăng nhập ngay?")) {
+            window.location.href = "login.html"; 
+        }
         return; 
     }
 
-    const card = btnElement.closest('.product-card');
+    if (currentUser.role === 'admin') {
+        alert("Quản trị viên chỉ có quyền xem, không thể mua hàng!");
+        return;
+    }
+
+    const card = btnElement.closest('.card') || btnElement.closest('.product-card') || btnElement.closest('.swiper-slide');
     if (!card) return; 
 
-    const imgElem = card.querySelector('.card-img-top');
+    const imgElem = card.querySelector('img'); 
     const imgSrc = imgElem ? imgElem.src : 'assets/logo – Đã sửa.png';
-
-    let name = "Sản phẩm chưa đặt tên";
-    const titleElem = card.querySelector('h4, .h6, .card-title');
+    
+    let name = "Sản phẩm";
+    const titleElem = card.querySelector('h4, .h6, .card-title, h6');
     if (titleElem) name = titleElem.innerText.trim();
-
+    
     let price = 0;
-    const priceElem = card.querySelector('.price');
+    const priceElem = card.querySelector('.price, .text-danger, .fw-bold.text-danger, .text-pink');
+    
     if (priceElem) {
-        let priceText = priceElem.firstChild.textContent.trim(); 
+        let priceClone = priceElem.cloneNode(true);
+        
+        Array.from(priceClone.children).forEach(child => child.remove());
+
+        let priceText = priceClone.textContent.trim(); 
+
         price = parseInt(priceText.replace(/\./g, '').replace(/[^\d]/g, ''));
     }
 
-    const newProduct = {
-        id: name, 
-        name: name,
-        price: price,
-        img: imgSrc,
-        quantity: 1
-    };
 
-    let cartItems = JSON.parse(localStorage.getItem('nk_cart_items')) || [];
-
-    const existingIndex = cartItems.findIndex(item => item.name === newProduct.name);
-
-    if (existingIndex > -1) {
-        cartItems[existingIndex].quantity += 1;
-    } else {       
-        cartItems.push(newProduct);
+    if (typeof window.addToCartGlobal !== 'function' || typeof window.buyNowDirectly !== 'function') {
+        alert("Lỗi hệ thống: Không tải được cart.js. Vui lòng F5 lại trang.");
+        return;
     }
 
-    localStorage.setItem('nk_cart_items', JSON.stringify(cartItems));
+    if (isBuyNow) {
+        window.buyNowDirectly(name, price, imgSrc);
+    } else {
+        window.addToCartGlobal(name, price, imgSrc, true);
+        
+        const originalHtml = btnElement.innerHTML;
+        btnElement.innerHTML = '<i class="fa-solid fa-check"></i>';
+        btnElement.classList.add('btn-success');
+        
+        setTimeout(() => {
+            btnElement.innerHTML = originalHtml;
+            btnElement.classList.remove('btn-success');
+        }, 1500);
+    }
+}
 
-    if (typeof updateCartBadge === 'function') updateCartBadge();
-    
-    alert(`Đã thêm "${name}" vào giỏ hàng thành công!`);
+
+function autoPopulateAllTab() {
+    const allProductsContainer = document.getElementById("dynamic-products-container");
+    const noProductsMessage = document.getElementById("no-products-message");
+    const tabPaneAll = document.getElementById("pills-all");
+
+    const maxItems = 8; 
+
+    if (!allProductsContainer) return;
+
+
+    let currentCount = allProductsContainer.children.length;
+
+    const productsFromOtherTabs = document.querySelectorAll('.tab-pane:not(#pills-all) .row > div');
+
+
+    if ((productsFromOtherTabs.length > 0 || currentCount > 0) && noProductsMessage) {
+        noProductsMessage.style.display = 'none';
+    }
+
+
+    for (let i = 0; i < productsFromOtherTabs.length; i++) {
+
+        if (currentCount >= maxItems) break;
+
+        const col = productsFromOtherTabs[i];
+        if (!col.querySelector('.card')) continue;
+
+        const clone = col.cloneNode(true);
+        clone.className = "col-12 col-sm-6 col-md-4 col-lg-3"; 
+        
+        const card = clone.querySelector('.card');
+        if(card) {
+            card.classList.remove('d-flex', 'flex-row');
+            card.classList.add('h-100');
+        }
+        const thumb = clone.querySelector('.thumb');
+        if(thumb) thumb.style.maxWidth = "100%";
+
+        allProductsContainer.appendChild(clone);
+        currentCount++; 
+    }
+
+    const adminProductsTotal = (JSON.parse(localStorage.getItem('nk_products')) || []).length;
+    const hardcodeProductsTotal = productsFromOtherTabs.length;
+    const totalReal = adminProductsTotal + hardcodeProductsTotal;
+
+
+    if (totalReal > maxItems) {
+        if (!document.getElementById('view-all-btn-wrapper')) {
+            const btnWrapper = document.createElement('div');
+            btnWrapper.id = 'view-all-btn-wrapper';
+            btnWrapper.className = 'text-center mt-5 mb-3';
+            btnWrapper.innerHTML = `
+                <a href="products.html" class="btn btn-outline-secondary rounded-pill px-5 py-2 fw-bold" style="border-width: 2px; transition: all 0.3s;">
+                    XEM TẤT CẢ SẢN PHẨM <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+            `;
+            
+
+            const link = btnWrapper.querySelector('a');
+            link.onmouseover = function() { 
+                this.style.backgroundColor = 'var(--secondary-color)'; 
+                this.style.color = '#fff';
+                this.style.borderColor = 'var(--secondary-color)';
+            };
+            link.onmouseout = function() { 
+                this.style.backgroundColor = 'transparent'; 
+                this.style.color = 'var(--secondary-color)';
+                this.style.borderColor = 'var(--secondary-color)';
+            };
+
+            tabPaneAll.appendChild(btnWrapper);
+        }
+    }
+}
+function backtop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
