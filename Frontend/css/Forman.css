@@ -1,145 +1,159 @@
 :root {
-    --navy-primary: #1a2a3a;  
-    --navy-light: #2c3e50;
-    --gold-accent: #c5a059;  
-    --text-color: #333;
-    --light-gray: #f8f9fa;
+    --navy-primary: #1a2a3a;
+    --navy-hover: #2c3e50;
+    --gold-accent: #c5a059;
     --font-main: 'Montserrat', sans-serif;
     --font-serif: 'Playfair Display', serif;
-    --pink-brand: #d63384; 
 }
 
 body {
     font-family: var(--font-main);
-    color: var(--text-color);
 }
 
 .font-playfair { font-family: var(--font-serif); }
 .text-navy { color: var(--navy-primary) !important; }
-.text-gold { color: var(--gold-accent) !important; }
 .bg-navy { background-color: var(--navy-primary) !important; }
-.bg-gold { background-color: var(--gold-accent) !important; }
-.bg-light-gray { background-color: var(--light-gray) !important; }
-.ls-1 { letter-spacing: 1px; }
-.ls-2 { letter-spacing: 2px; }
-.ls-3 { letter-spacing: 3px; }
 
-.active-navy {
-    color: var(--navy-primary) !important;
-    font-weight: 600;
-}
-
+/* --- HERO SECTION --- */
 .forman-hero {
-    margin-top: 0px;
-    height: 75vh;
-    min-height: 550px;
-    background: url('https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center center no-repeat;
+    height: 60vh;
+    min-height: 400px;
+    background: linear-gradient(rgba(26, 42, 58, 0.8), rgba(26, 42, 58, 0.6)), url('https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
     background-size: cover;
+    background-position: center;
     background-attachment: fixed;
 }
 
-.overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to right, rgba(26, 42, 58, 0.9), rgba(26, 42, 58, 0.4));
-    z-index: 1;
-}
-
-.btn-gold {
-    background-color: var(--gold-accent);
-    color: #fff;
-    border: none;
-    transition: all 0.3s ease;
-}
-.btn-gold:hover {
-    background-color: #fff;
-    color: var(--navy-primary);
-    transform: translateY(-2px);
-}
-
-.btn-navy-filled {
-    background-color: var(--navy-primary);
-    color: #fff;
-    border: 1px solid var(--navy-primary);
-    width: 45px; height: 45px;
-    display: flex; align-items: center; justify-content: center;
-    transition: 0.3s;
-}
-.btn-navy-filled:hover {
-    background-color: var(--gold-accent);
-    border-color: var(--gold-accent);
-}
-
-#modal-add-to-cart-btn {
-    width: 100%; 
-    height: auto;
-}
-
-.btn-navy-outline {
-    background-color: #fff;
-    color: var(--navy-primary);
-    border: 1px solid var(--navy-primary);
-    width: 45px; height: 45px;
-    display: flex; align-items: center; justify-content: center;
-    transition: 0.3s;
-}
-.btn-navy-outline:hover {
-    background-color: var(--navy-primary);
-    color: #fff;
-}
-
-.filter-box {
-    border-top: 3px solid var(--navy-primary);
-}
-.filter-list a {
-    color: #555;
-    text-decoration: none;
-    padding: 8px 0;
-    display: block;
-    border-bottom: 1px dashed #eee;
-    transition: 0.2s;
-}
-.filter-list a:hover, .filter-list a.active {
-    color: var(--navy-primary);
-    font-weight: 600;
-    padding-left: 5px;
-}
-.filter-list span {
-    color: #999;
-    font-size: 0.85rem;
-}
-
+/* --- CARD SẢN PHẨM (Forman Style) --- */
 .product-card-forman {
+    border: 1px solid #eee;
+    border-radius: 8px;
     transition: all 0.3s ease;
+    background: #fff;
+    height: 100%;
 }
+
 .product-card-forman:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
 }
 
-.card-img-container {
+/* Khung ảnh */
+.product-card-forman .card-img-top {
+    position: relative;
+    overflow: hidden; /* Ẩn các nút khi chưa hover */
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background-color: #fff;
-    height: 300px;
-    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
 }
 
-.product-img {
-    height: 220px; width: auto; object-fit: contain;
+.product-card-forman .product-img {
+    max-height: 100%;
+    width: auto;
+    object-fit: contain;
     transition: transform 0.5s ease;
 }
-.mix-blend-multiply { mix-blend-mode: multiply; }
+
 .product-card-forman:hover .product-img {
     transform: scale(1.08);
 }
 
+/* Nút Xem Nhanh (Con Mắt) - Hiện khi Hover */
 .overlay-actions {
     position: absolute;
-    bottom: -60px; left: 0; right: 0;
-    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
     opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 10;
 }
+
 .product-card-forman:hover .overlay-actions {
-    bottom: 20px; opacity: 1;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.btn-action {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: white;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.btn-action:hover {
+    background: var(--navy-primary);
+    color: var(--gold-accent);
+    border-color: var(--navy-primary);
+}
+
+/* Badge giảm giá */
+.badges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+/* Nút Mua Ngay (Navy) */
+.btn-navy-filled {
+    background-color: var(--navy-primary);
+    color: white;
+    border: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-navy-filled:hover {
+    background-color: var(--gold-accent);
+    color: var(--navy-primary);
+}
+
+/* Nút Giỏ hàng (Outline) */
+.btn-navy-outline {
+    border: 1px solid var(--navy-primary);
+    color: var(--navy-primary);
+    background: white;
+    transition: 0.3s;
+}
+
+.btn-navy-outline:hover {
+    background-color: var(--navy-primary);
+    color: white;
+}
+
+/* Bộ lọc & Tiện ích */
+.filter-box {
+    border-top: 3px solid var(--navy-primary);
+}
+
+.category-list a {
+    color: #555;
+    text-decoration: none;
+    display: block;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    transition: 0.2s;
+}
+
+.category-list a:hover, .category-list a.active {
+    color: var(--navy-primary);
+    font-weight: 600;
+    padding-left: 5px;
 }
 
 .backtop {
@@ -147,23 +161,11 @@ body {
     bottom: 30px; right: 30px;
     width: 45px; height: 45px;
     background: var(--navy-primary);
-    color: var(--gold-accent);
-    border: 1px solid var(--navy-primary);
+    color: #fff;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer;
-    z-index: 99;
     opacity: 0;
-    transition: all 0.3s;
+    transition: 0.3s;
+    z-index: 99;
 }
 .backtop.show { opacity: 1; }
-.backtop:hover {
-    background: var(--gold-accent);
-    color: #fff;
-    border-color: var(--gold-accent);
-}
-
-.fade-in-up { animation: fadeInUp 1s ease-out; }
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-}   
