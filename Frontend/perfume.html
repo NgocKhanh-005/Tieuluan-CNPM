@@ -8,13 +8,13 @@
     <meta name="description" content="Nước hoa chính hãng, hương thơm quyến rũ, lưu hương lâu từ Oriflame, Giordani Gold.">
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/makeup.css" />
     <link rel="stylesheet" href="css/perfume.css" />
 </head>
 
@@ -24,16 +24,13 @@
             <a class="navbar-brand" href="index.html">
                 <img src="assets/logo – Đã sửa.png" alt="NK-BeautyCosmetics">
             </a>
-
             <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMobile">
                 <i class="fa-solid fa-bars"></i>
             </button>
-
             <div class="collapse navbar-collapse" id="navbarMain">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link" href="index.html">TRANG CHỦ</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">GIỚI THIỆU</a></li>
-
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle active-pink" href="products.html" data-bs-toggle="dropdown">SẢN PHẨM</a>
                         <ul class="dropdown-menu">
@@ -47,7 +44,6 @@
                     <li class="nav-item"><a class="nav-link" href="blog.html">BÍ QUYẾT LÀM ĐẸP</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">LIÊN HỆ</a></li>
                 </ul>
-
                 <div class="navbar-icon d-flex align-items-center gap-3">
                     <a href="search.html" class="text-dark"><i class="fa-solid fa-magnifying-glass"></i></a>
                     <a href="cart.html" class="text-dark position-relative">
@@ -55,9 +51,9 @@
                         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count" style="display: none;">0</span>
                     </a>
                     <div id="user-section">
-                         <a href="login.html" id="login-btn" class="text-dark"><i class="fa-solid fa-user"></i></a>
-                         <span id="user-name" class="fw-bold small text-primary" style="display: none;"></span>
-                         <a href="#" id="logout-btn" class="text-danger small" style="display: none;" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></a>
+                        <a href="login.html" id="login-btn" class="text-dark"><i class="fa-solid fa-user"></i></a>
+                        <span id="user-name" class="fw-bold small text-primary" style="display: none;"></span>
+                        <a href="#" id="logout-btn" class="text-danger small" style="display: none;" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></a>
                     </div>
                 </div>
             </div>
@@ -78,85 +74,41 @@
         </div>
     </section>
 
-    <section class="py-5 bg-light">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="text-purple fw-bold text-uppercase ls-1">Phong cách mùi hương</span>
-                <h2 class="font-playfair display-6">Tìm Kiếm Mùi Hương Của Bạn</h2>
-            </div>
-            <div class="row g-4 justify-content-center">
-                <div class="col-6 col-md-3">
-                    <div class="scent-card text-center p-4 bg-white rounded-3 shadow-hover h-100">
-                        <div class="img-wrapper mb-3">
-                            <img src="https://cdn-icons-png.flaticon.com/512/2821/2821804.png" alt="Floral" width="60">
-                        </div>
-                        <h5 class="font-playfair fw-bold">Hương Hoa (Floral)</h5>
-                        <p class="small text-muted m-0">Nữ tính, dịu dàng và lãng mạn.</p>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="scent-card text-center p-4 bg-white rounded-3 shadow-hover h-100">
-                        <div class="img-wrapper mb-3">
-                            <img src="https://cdn-icons-png.flaticon.com/512/2917/2917995.png" alt="Woody" width="60">
-                        </div>
-                        <h5 class="font-playfair fw-bold">Hương Gỗ (Woody)</h5>
-                        <p class="small text-muted m-0">Ấm áp, sang trọng và bí ẩn.</p>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="scent-card text-center p-4 bg-white rounded-3 shadow-hover h-100">
-                        <div class="img-wrapper mb-3">
-                            <img src="https://cdn-icons-png.flaticon.com/512/822/822102.png" alt="Citrus" width="60">
-                        </div>
-                        <h5 class="font-playfair fw-bold">Hương Cam Chanh</h5>
-                        <p class="small text-muted m-0">Tươi mát, năng động và sảng khoái.</p>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="scent-card text-center p-4 bg-white rounded-3 shadow-hover h-100">
-                        <div class="img-wrapper mb-3">
-                            <img src="https://cdn-icons-png.flaticon.com/512/2316/2316654.png" alt="Oriental" width="60">
-                        </div>
-                        <h5 class="font-playfair fw-bold">Hương Phương Đông</h5>
-                        <p class="small text-muted m-0">Gợi cảm, nồng nàn và quyến rũ.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section id="shop-now" class="py-5">
         <div class="container">
             <div class="row">
                 <div class="col-lg-3 d-none d-lg-block">
                     <div class="sticky-top" style="top: 100px;">
+                        
                         <div class="search-box mb-4 position-relative">
                             <input type="text" class="form-control py-2 ps-4 border-purple" placeholder="Tìm tên nước hoa...">
-                            <button class="btn position-absolute top-50 end-0 translate-middle-y pe-3 text-purple border-0"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            <span class="position-absolute top-50 end-0 translate-middle-y pe-3 text-purple">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
                         </div>
 
                         <div class="filter-box bg-white p-4 border rounded-3 mb-4">
                             <h5 class="font-playfair mb-3 border-bottom pb-2">Danh Mục</h5>
                             <ul class="list-unstyled category-list">
-                                <li><a href="#" class="active">Tất cả sản phẩm <span>(18)</span></a></li>
-                                <li><a href="#">Nước hoa Nữ <span>(8)</span></a></li>
-                                <li><a href="#">Nước hoa Nam <span>(6)</span></a></li>
-                                <li><a href="#">Unisex <span>(4)</span></a></li>
+                                <li><a href="#" class="active" data-category="Tất cả">Tất cả sản phẩm</a></li>
+                                <li><a href="#" data-category="Nước hoa Nữ">Nước hoa Nữ</a></li>
+                                <li><a href="#" data-category="Nước hoa Nam">Nước hoa Nam</a></li>
+                                <li><a href="#" data-category="Unisex">Unisex</a></li>
                             </ul>
                         </div>
 
                         <div class="filter-box bg-white p-4 border rounded-3 mb-4">
                             <h5 class="font-playfair mb-3 border-bottom pb-2">Nồng Độ</h5>
                             <div class="form-check mb-2">
-                                <input class="form-check-input" type="checkbox" id="p1">
+                                <input class="form-check-input concentration-filter" type="checkbox" value="Parfum" id="p1">
                                 <label class="form-check-label" for="p1">Parfum (Đậm đặc)</label>
                             </div>
                             <div class="form-check mb-2">
-                                <input class="form-check-input" type="checkbox" id="p2">
+                                <input class="form-check-input concentration-filter" type="checkbox" value="EDP" id="p2">
                                 <label class="form-check-label" for="p2">Eau de Parfum (EDP)</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="p3">
+                                <input class="form-check-input concentration-filter" type="checkbox" value="EDT" id="p3">
                                 <label class="form-check-label" for="p3">Eau de Toilette (EDT)</label>
                             </div>
                         </div>
@@ -166,175 +118,27 @@
                 <div class="col-lg-9">
                     <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
                         <h3 class="font-playfair m-0 text-dark">Bộ Sưu Tập</h3>
-                        <select class="form-select form-select-sm w-auto border-0 bg-light fw-bold text-muted">
-                            <option>Mới nhất</option>
-                            <option>Bán chạy</option>
-                            <option>Giá cao - thấp</option>
-                        </select>
+                        <div class="dropdown custom-sort-dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle btn-sm" type="button" data-bs-toggle="dropdown" id="sortLabelBtn">
+                                Sắp xếp: Mới nhất
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item active" href="#" onclick="handleSort('newest', this, event)">Mới nhất</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="handleSort('price-asc', this, event)">Giá tăng dần</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="handleSort('price-desc', this, event)">Giá giảm dần</a></li>
+                            </ul>
+                        </div>
                     </div>
 
-                    <div class="row g-4">
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card card h-100 border-0 shadow-hover">
-                                <div class="card-img-wrapper position-relative p-4">
-                                    <span class="badge bg-gold text-white position-absolute top-0 start-0 m-3 px-3 py-2">Best Seller</span>
-                                    <img src="assets/Nước hoa nữ Amber Elixir Eau de Parfum.png" class="img-fluid product-image" alt="Amber Elixir">
-                                    <div class="action-buttons">
-                                        <button class="btn btn-purple rounded-circle quick-view" 
-                                                data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                                data-id="1" 
-                                                data-img="assets/Nước hoa nữ Amber Elixir Eau de Parfum.png" 
-                                                data-title="Amber Elixir Eau de Parfum" 
-                                                data-price="750.000₫">
-                                            <i class="fa-regular fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-purple rounded-circle add-cart"><i class="fa-solid fa-cart-shopping"></i></button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1">Nước hoa Nữ</div>
-                                    <h6 class="card-title font-playfair fw-bold"><a href="#" class="text-dark">Amber Elixir Eau de Parfum</a></h6>
-                                    <div class="price-wrapper">
-                                        <span class="text-purple fw-bold fs-5">750.000₫</span>
-                                        <span class="text-muted text-decoration-line-through small ms-2">990.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="row g-4" id="perfume-products-container">
                         </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card card h-100 border-0 shadow-hover">
-                                <div class="card-img-wrapper position-relative p-4">
-                                    <img src="assets/Nước hoa nam Eclat Homme Eau de Toilette.png" class="img-fluid product-image" alt="Eclat Homme">
-                                    <div class="action-buttons">
-                                        <button class="btn btn-purple rounded-circle quick-view" 
-                                                data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                                data-id="2"
-                                                data-img="assets/Nước hoa nam Eclat Homme Eau de Toilette.png"
-                                                data-title="Eclat Homme Eau de Toilette"
-                                                data-price="600.000₫">
-                                            <i class="fa-regular fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-purple rounded-circle add-cart"><i class="fa-solid fa-cart-shopping"></i></button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1">Nước hoa Nam</div>
-                                    <h6 class="card-title font-playfair fw-bold"><a href="#" class="text-dark">Eclat Homme Eau de Toilette</a></h6>
-                                    <div class="price-wrapper">
-                                        <span class="text-purple fw-bold fs-5">600.000₫</span>
-                                        <span class="text-muted text-decoration-line-through small ms-2">800.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card card h-100 border-0 shadow-hover">
-                                <div class="card-img-wrapper position-relative p-4">
-                                    <span class="badge bg-danger text-white position-absolute top-0 start-0 m-3 px-3 py-2">-20%</span>
-                                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid product-image" alt="Giordani Essence"> 
-                                    <div class="action-buttons">
-                                        <button class="btn btn-purple rounded-circle quick-view" 
-                                                data-bs-toggle="modal" data-bs-target="#quickViewModal"
-                                                data-id="3"
-                                                data-img="https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
-                                                data-title="Giordani Gold Essenza"
-                                                data-price="1.200.000₫">
-                                            <i class="fa-regular fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-purple rounded-circle add-cart"><i class="fa-solid fa-cart-shopping"></i></button>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1">Cao cấp</div>
-                                    <h6 class="card-title font-playfair fw-bold"><a href="#" class="text-dark">Giordani Gold Essenza</a></h6>
-                                    <div class="price-wrapper">
-                                        <span class="text-purple fw-bold fs-5">1.200.000₫</span>
-                                        <span class="text-muted text-decoration-line-through small ms-2">1.500.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card card h-100 border-0 shadow-hover">
-                                <div class="card-img-wrapper position-relative p-4">
-                                    <div class="d-flex align-items-center justify-content-center h-100 bg-light rounded text-muted">
-                                        <i class="fa-solid fa-bottle-droplet fa-3x opacity-50"></i>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1">Nước hoa Nam</div>
-                                    <h6 class="card-title font-playfair fw-bold"><a href="#" class="text-dark">Signature For Him</a></h6>
-                                    <div class="price-wrapper">
-                                        <span class="text-purple fw-bold fs-5">850.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card card h-100 border-0 shadow-hover">
-                                <div class="card-img-wrapper position-relative p-4">
-                                    <div class="d-flex align-items-center justify-content-center h-100 bg-light rounded text-muted">
-                                        <i class="fa-solid fa-heart fa-3x opacity-50"></i>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1">Gợi cảm</div>
-                                    <h6 class="card-title font-playfair fw-bold"><a href="#" class="text-dark">Love Potion Secrets</a></h6>
-                                    <div class="price-wrapper">
-                                        <span class="text-purple fw-bold fs-5">620.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 col-sm-6">
-                            <div class="product-card card h-100 border-0 shadow-hover">
-                                <div class="card-img-wrapper position-relative p-4">
-                                    <div class="d-flex align-items-center justify-content-center h-100 bg-light rounded text-muted">
-                                        <i class="fa-solid fa-crown fa-3x opacity-50"></i>
-                                    </div>
-                                </div>
-                                <div class="card-body text-center pt-2">
-                                    <div class="text-muted small text-uppercase mb-1">Huyền thoại</div>
-                                    <h6 class="card-title font-playfair fw-bold"><a href="#" class="text-dark">Possess The Secret</a></h6>
-                                    <div class="price-wrapper">
-                                        <span class="text-purple fw-bold fs-5">950.000₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
 
                     <nav class="mt-5">
-                        <ul class="pagination justify-content-center">
-                            <li class="page-item active"><a class="page-link rounded-circle mx-1 border-0" href="#">1</a></li>
-                            <li class="page-item"><a class="page-link rounded-circle mx-1 border-0" href="#">2</a></li>
-                            <li class="page-item"><a class="page-link rounded-circle mx-1 border-0" href="#"><i class="fa-solid fa-arrow-right"></i></a></li>
-                        </ul>
+                        <ul class="pagination justify-content-center" id="perfume-pagination">
+                            </ul>
                     </nav>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section class="container mb-5">
-        <div class="row align-items-center bg-purple text-white rounded-3 p-5 g-0 position-relative overflow-hidden">
-            <div class="col-md-7 position-relative z-2">
-                <span class="text-gold text-uppercase ls-2 fw-bold">Flash Deal</span>
-                <h2 class="font-playfair display-5 fw-bold mt-2 mb-3">Giảm 30% Cho Set Quà Tặng</h2>
-                <p class="lead mb-4">Combo nước hoa nam & nữ, món quà ý nghĩa cho những dịp đặc biệt. Số lượng có hạn.</p>
-                <div class="countdown d-flex gap-3 mb-4" id="countdown"></div>
-                <button class="btn btn-gold px-4 py-2 fw-bold">MUA NGAY</button>
-            </div>
-            <div class="col-md-5 text-center position-relative z-2">
-                <img src="assets/Nước hoa nữ Amber Elixir Eau de Parfum.png" alt="Gift Set" class="img-fluid" style="max-height: 300px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));">
-            </div>
-            <div class="position-absolute top-0 end-0 h-100 w-50 bg-gold opacity-10 rounded-start-pill"></div>
         </div>
     </section>
 
@@ -371,20 +175,35 @@
 
     <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content rounded-0 border-0">
-                <div class="modal-body p-0">
-                    <div class="row g-0">
-                        <div class="col-md-6 bg-light d-flex align-items-center justify-content-center p-5">
-                            <img id="qv-img" src="" class="img-fluid mix-blend-multiply" alt="Product" style="max-height: 300px;">
+            <div class="modal-content rounded-0 border-0 p-3">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <div class="row">
+                        <div class="col-md-6 d-flex align-items-center justify-content-center bg-light rounded">
+                            <img id="qv-img" src="" class="img-fluid mix-blend-multiply" alt="Product" style="max-height: 350px;">
                         </div>
-                        <div class="col-md-6 p-5 position-relative">
-                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button>
-                            <span class="text-purple fw-bold small text-uppercase ls-1">Nước Hoa</span>
-                            <h3 id="qv-name" class="font-playfair fw-bold mt-2 mb-3"></h3>
-                            <h2 id="qv-price" class="text-gold fw-bold mb-3"></h2>
-                            <p class="text-muted small mb-4">Hương thơm tinh tế, lưu hương từ 6-8 giờ. Nhập khẩu chính hãng.</p>
-                            <div class="d-grid gap-2">
-                                <button class="btn btn-purple rounded-0 py-2" id="modal-add-to-cart-btn">THÊM VÀO GIỎ HÀNG</button>
+                        <div class="col-md-6 ps-md-4 mt-3 mt-md-0 d-flex flex-column justify-content-center">
+                            <span class="badge bg-gold text-white w-25 mb-2">Chính hãng</span>
+                            <h3 id="qv-name" class="font-playfair fw-bold mb-2"></h3>
+                            <div class="text-warning mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                <span class="text-muted ms-2 small">(18 đánh giá)</span>
+                            </div>
+                            <h2 id="qv-price" class="text-purple fw-bold mb-3" style="font-family: 'Lora', serif;"></h2>
+                            <p class="text-muted small">Hương thơm tinh tế, lưu hương lâu. Nhập khẩu chính hãng từ Châu Âu.</p>
+                            
+                            <div class="d-flex align-items-center gap-3 mt-4">
+                                <input type="number" id="qv-quantity" class="form-control text-center border-secondary" value="1" min="1" style="width: 70px; height: 45px;">
+                                <button class="btn btn-purple flex-grow-1 fw-bold text-white" id="modal-add-to-cart-btn" style="height: 45px; background-color: #6f42c1; border: none;">
+                                    <i class="fa-solid fa-cart-shopping me-2"></i> THÊM VÀO GIỎ
+                                </button>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-top small text-muted">
+                                <p class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Còn hàng</p>
+                                <p class="mb-1"><i class="fa-solid fa-truck-fast me-2"></i>Freeship nội thành</p>
                             </div>
                         </div>
                     </div>
@@ -393,8 +212,8 @@
         </div>
     </div>
 
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div id="cartToast" class="toast align-items-center text-bg-purple border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+        <div id="cartToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #6f42c1;">
             <div class="d-flex">
                 <div class="toast-body">
                     <i class="fa-solid fa-check-circle me-2"></i> Đã thêm vào giỏ hàng!
@@ -405,6 +224,7 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+    <script src="js/cart.js"></script>
     <script src="js/perfume.js"></script>
 </body>
 </html>

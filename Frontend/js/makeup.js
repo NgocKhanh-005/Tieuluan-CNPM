@@ -1,6 +1,10 @@
+// ============================================================
+// 1. CẤU HÌNH & DỮ LIỆU CŨ (STATIC)
+// ============================================================
 const itemsPerPage = 6; 
 let currentPage = 1;
 
+// Database gốc
 const makeupDb = [
     { id: 1, name: "Son lì The One Colour Unlimited Matte", category: "Son Môi", price: 320000, oldPrice: 400000, img: "assets/Son lì The One Colour Unlimited Matte Lipstick.png", rating: 5, colors: ["#D32F2F", "#E91E63", "#795548"] },
     { id: 2, name: "Kem nền Giordani Gold Serum Boost", category: "Phấn Nền", price: 720000, oldPrice: 900000, img: "assets/Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection.png", rating: 5, colors: ["#F5E0C3", "#E0C09E"] },
@@ -27,18 +31,30 @@ document.addEventListener('DOMContentLoaded', function() {
     setupBackToTop();
 });
 
+// ============================================================
+// 2. LOGIC LẤY DỮ LIỆU (ĐÃ SỬA)
+// ============================================================
+
 function getMergedData() {
+    // 1. Lấy sản phẩm từ Admin
     const adminProducts = JSON.parse(localStorage.getItem('nk_products')) || [];
 
+    // 2. Lọc ra các sản phẩm Makeup
     const newItems = adminProducts.filter(p => p.category === 'Makeup').map(p => ({
         ...p,
+        // SỬA: Lấy đúng giá cũ nếu có, không tự tính toán
         oldPrice: p.oldPrice ? Number(p.oldPrice) : null,
         rating: 5,
-        colors: [] 
+        colors: [] // Mặc định không có màu vì Admin chưa hỗ trợ chọn màu
     }));
 
+    // 3. Gộp với dữ liệu cũ
     return [...newItems.reverse(), ...makeupDb];
 }
+
+// ============================================================
+// 3. RENDER & PHÂN TRANG (CORE)
+// ============================================================
 
 window.handleSort = function(sortType, element, event) {
     if(event) event.preventDefault(); 
@@ -75,16 +91,23 @@ function renderMakeup() {
     if (!container) return;
     
     container.innerHTML = '';
+
+    // Lấy dữ liệu đã gộp
     const allData = getMergedData();
 
+    // Lọc
     let result = allData.filter(p => {
-       
+        // Lưu ý: Sản phẩm Admin (Makeup) sẽ hiển thị ở "Tất cả". 
+        // Nếu muốn hiện ở danh mục con (Son, Phấn...) cần sửa Admin để lưu chi tiết hơn.
         return appState.category === "Tất cả" || p.category === appState.category;
     });
 
+    // Sắp xếp
     if (appState.sort === 'price-asc') result.sort((a, b) => a.price - b.price);
     else if (appState.sort === 'price-desc') result.sort((a, b) => b.price - a.price);
-    
+    // else result.sort((a, b) => b.id - a.id); // Giữ nguyên thứ tự
+
+    // Phân trang
     const totalItems = result.length;
     const totalPages = Math.ceil(totalItems / itemsPerPage);
     if (currentPage > totalPages) currentPage = 1;
@@ -103,6 +126,7 @@ function renderMakeup() {
     productsToShow.forEach(p => {
         const priceVND = new Intl.NumberFormat('vi-VN').format(p.price) + '₫';
         
+        // --- SỬA: Logic hiển thị giá & Badge ---
         let priceHtml = `<div class="price fw-bold text-danger mb-3 fs-5">${priceVND}</div>`;
         let badgeHtml = '';
 
@@ -110,6 +134,8 @@ function renderMakeup() {
             const oldPriceVND = new Intl.NumberFormat('vi-VN').format(p.oldPrice) + '₫';
             priceHtml = `<div class="price fw-bold text-danger mb-3 fs-5">${priceVND} <span class="text-muted text-decoration-line-through small ms-1" style="font-size: 0.8rem">${oldPriceVND}</span></div>`;
             
+            // Tính % giảm giá (nếu muốn) hoặc để chữ SALE
+            // const percent = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
             badgeHtml = `<div class="badges"><span class="badge bg-danger">SALE</span></div>`;
         }
 
@@ -235,6 +261,10 @@ window.selectColor = function(element) {
     parent.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
     element.classList.add('active');
 }
+
+// ============================================================
+// 5. HÀM SỰ KIỆN CHUNG
+// ============================================================
 
 window.handleAddToCart = function(btnElement, name, price, img) {
     if (typeof window.addToCartGlobal === 'function') {

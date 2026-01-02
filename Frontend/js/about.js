@@ -65,32 +65,72 @@ function checkLoginStatus() {
     const loginBtn = document.getElementById('login-btn');
     const userNameSpan = document.getElementById('user-name');
     const logoutBtn = document.getElementById('logout-btn');
+    
+
+    const navCartIcon = document.querySelector('.navbar-icon a[href="cart.html"]');
 
     if (currentUser && loginBtn) {
+
         loginBtn.style.display = 'none';
-        
-        if(userNameSpan) {
-            userNameSpan.style.display = 'flex';
-            userNameSpan.style.alignItems = 'center';
-            userNameSpan.style.whiteSpace = 'nowrap'; 
-            userNameSpan.style.maxWidth = '150px'; 
-            userNameSpan.style.overflow = 'hidden';
-            userNameSpan.style.textOverflow = 'ellipsis'; 
-            const roleIcon = currentUser.role === 'admin' ? '<i class="fa-solid fa-crown text-warning ms-1"></i>' : '';
-            userNameSpan.innerHTML = `Hi, ${currentUser.name} ${roleIcon}`;
-            userNameSpan.title = currentUser.name;
+
+ 
+        if (currentUser.role === 'admin') {
+            
+  
+            if (navCartIcon) {
+                navCartIcon.style.setProperty('display', 'none', 'important');
+            }
+
+            if (userNameSpan) {
+                userNameSpan.style.display = 'flex';
+                userNameSpan.style.alignItems = 'center';
+                userNameSpan.style.gap = '10px';
+                
+
+                userNameSpan.innerHTML = `
+                    <span class="fw-bold text-danger" style="white-space: nowrap;">
+                        Hi, Admin <i class="fa-solid fa-crown text-warning"></i>
+                    </span>
+                    <a href="admin.html" class="btn btn-dark btn-sm" style="border-radius: 20px; font-size: 12px; padding: 4px 12px; white-space: nowrap;">
+                        Quản trị
+                    </a>
+                `;
+            }
+
+        } 
+
+        else {
+
+            if (navCartIcon) {
+                navCartIcon.style.display = 'inline-block';
+            }
+
+            if (userNameSpan) {
+                userNameSpan.style.display = 'inline-block';
+
+                userNameSpan.innerHTML = `<span class="fw-bold text-primary">Hi, ${currentUser.name}</span>`;
+            }
         }
 
-        if(logoutBtn) {
+        if (logoutBtn) {
             logoutBtn.style.display = 'inline-block';
-            logoutBtn.addEventListener('click', (e) => {
+            
+ 
+            const newLogoutBtn = logoutBtn.cloneNode(true);
+            logoutBtn.parentNode.replaceChild(newLogoutBtn, logoutBtn);
+
+            newLogoutBtn.addEventListener('click', (e) => {
                 e.preventDefault();
-                if(confirm('Bạn có chắc muốn đăng xuất?')) {
+                if (confirm('Bạn có chắc muốn đăng xuất?')) {
                     localStorage.removeItem('nk_currentUser');
-                    window.location.reload();
+
+                    window.location.href = 'index.html'; 
                 }
             });
         }
+    } else {
+
+        if (navCartIcon) navCartIcon.style.display = 'inline-block';
     }
 }
 

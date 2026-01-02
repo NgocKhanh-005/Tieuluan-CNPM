@@ -9,11 +9,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
 
     <link rel="stylesheet" href="css/style.css" />
@@ -55,7 +57,9 @@
                     <a href="search.html" class="text-dark"><i class="fa-solid fa-magnifying-glass"></i></a>
                     <a href="cart.html" class="text-dark position-relative">
                         <i class="fa-solid fa-cart-shopping"></i>
-                        <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none; font-size: 0.6rem;">
+                        <span id="cart-count"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                            style="display: none; font-size: 0.6rem;">
                             0
                         </span>
                     </a>
@@ -79,7 +83,8 @@
             <ul class="list-unstyled">
                 <li><a href="index.html" class="d-block py-2 text-decoration-none text-dark">Trang chủ</a></li>
                 <li><a href="about.html" class="d-block py-2 text-decoration-none text-dark">Giới thiệu</a></li>
-                <li><a href="products.html" class="d-block py-2 text-decoration-none text-pink fw-bold">Sản phẩm</a></li>
+                <li><a href="products.html" class="d-block py-2 text-decoration-none text-pink fw-bold">Sản phẩm</a>
+                </li>
                 <li><a href="blog.html" class="d-block py-2 text-decoration-none text-dark">Bí quyết làm đẹp</a></li>
                 <li><a href="contact.html" class="d-block py-2 text-decoration-none text-dark">Liên hệ</a></li>
             </ul>
@@ -92,7 +97,8 @@
             <h1 class="display-4 font-playfair fw-bold mb-3">Cửa Hàng</h1>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb justify-content-center mb-0">
-                    <li class="breadcrumb-item"><a href="index.html" class="text-white-50 text-decoration-none">Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a href="index.html" class="text-white-50 text-decoration-none">Trang
+                            chủ</a></li>
                     <li class="breadcrumb-item active text-white" aria-current="page">Sản phẩm</li>
                 </ol>
             </nav>
@@ -101,7 +107,8 @@
 
     <section class="products-section py-5 bg-light-gray">
         <div class="container">
-            <button class="btn btn-outline-dark d-lg-none mb-4 w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas">
+            <button class="btn btn-outline-dark d-lg-none mb-4 w-100" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#filterOffcanvas">
                 <i class="fa-solid fa-filter me-2"></i> Bộ Lọc & Danh Mục
             </button>
 
@@ -112,7 +119,8 @@
                         <form action="#">
                             <div class="input-group">
                                 <input type="text" class="form-control border-end-0" placeholder="Tìm sản phẩm...">
-                                <button class="btn btn-outline-secondary border-start-0 text-pink" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                <button class="btn btn-outline-secondary border-start-0 text-pink" type="submit"><i
+                                        class="fa-solid fa-magnifying-glass"></i></button>
                             </div>
                         </form>
                     </div>
@@ -120,11 +128,31 @@
                     <div class="widget bg-white p-4 rounded shadow-sm mb-4" data-aos="fade-right" data-aos-delay="100">
                         <h4 class="widget-title font-playfair mb-3">Danh Mục</h4>
                         <ul class="list-unstyled category-list">
-                            <li><a href="#" class="d-flex justify-content-between active">Tất cả <span>(42)</span></a></li>
-                            <li><a href="#" class="d-flex justify-content-between">Chăm sóc da <span>(12)</span></a></li>
-                            <li><a href="#" class="d-flex justify-content-between">Trang điểm <span>(8)</span></a></li>
-                            <li><a href="#" class="d-flex justify-content-between">Nước hoa <span>(5)</span></a></li>
-                            <li><a href="#" class="d-flex justify-content-between">Nam giới <span>(6)</span></a></li>
+                            <li>
+                                <a href="#" class="d-flex justify-content-between active" data-category="Tất cả">
+                                    Tất cả <span class="fw-bold bg-light rounded px-2 py-1 small">0</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="d-flex justify-content-between" data-category="Chăm sóc da">
+                                    Chăm sóc da <span class="fw-bold bg-light rounded px-2 py-1 small">0</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="d-flex justify-content-between" data-category="Trang điểm">
+                                    Trang điểm <span class="fw-bold bg-light rounded px-2 py-1 small">0</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="d-flex justify-content-between" data-category="Nước hoa">
+                                    Nước hoa <span class="fw-bold bg-light rounded px-2 py-1 small">0</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="d-flex justify-content-between" data-category="Nam giới">
+                                    Nam giới <span class="fw-bold bg-light rounded px-2 py-1 small">0</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
 
@@ -141,37 +169,46 @@
                     <div class="widget bg-white p-4 rounded shadow-sm" data-aos="fade-right" data-aos-delay="300">
                         <h4 class="widget-title font-playfair mb-3">Top Bán Chạy</h4>
                         <div class="mini-product d-flex align-items-center mb-3">
-                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdd403cc2?w=100&q=80" alt="Son" class="rounded me-3 border">
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdd403cc2?w=100&q=80" alt="Son"
+                                class="rounded me-3 border">
                             <div>
-                                <h6 class="m-0 font-serif"><a href="#" class="text-decoration-none text-dark">Son lì The One</a></h6>
+                                <h6 class="m-0 font-serif"><a href="#" class="text-decoration-none text-dark">Son lì The
+                                        One</a></h6>
                                 <span class="fw-bold text-pink small">320.000₫</span>
                             </div>
                         </div>
                         <div class="mini-product d-flex align-items-center">
-                            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=100&q=80" alt="Nước hoa" class="rounded me-3 border">
+                            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=100&q=80"
+                                alt="Nước hoa" class="rounded me-3 border">
                             <div>
-                                <h6 class="m-0 font-serif"><a href="#" class="text-decoration-none text-dark">Eclat Homme</a></h6>
+                                <h6 class="m-0 font-serif"><a href="#" class="text-decoration-none text-dark">Eclat
+                                        Homme</a></h6>
                                 <span class="fw-bold text-pink small">600.000₫</span>
-                                <!-- ------------ -->
+
                             </div>
                         </div>
                     </div>
                 </aside>
 
                 <div class="col-lg-9">
-                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 p-3 bg-white rounded shadow-sm">
+                    <div
+                        class="d-flex flex-wrap justify-content-between align-items-center mb-4 p-3 bg-white rounded shadow-sm">
                         <p class="m-0 text-muted small">Hiển thị 1–9 của 15 kết quả</p>
                         <div class="dropdown custom-sort-dropdown">
-                            <button class="btn bg-white border d-flex align-items-center justify-content-between gap-3 rounded-pill shadow-sm px-3 py-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button
+                                class="btn bg-white border d-flex align-items-center justify-content-between gap-3 rounded-pill shadow-sm px-3 py-2"
+                                type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <span class="small text-muted me-1">Sắp xếp:</span>
                                 <span class="fw-bold text-dark" id="sortLabel">Mới nhất</span>
                                 <i class="fa-solid fa-chevron-down small text-pink ms-2"></i>
                             </button>
                             <ul class="dropdown-menu border-0 shadow-lg p-2 mt-2 rounded-3 w-100">
-                                <li><a class="dropdown-item active" href="#" onclick="updateSort(this)">Mới nhất</a></li>
-                                <li><a class="dropdown-item" href="#" onclick="updateSort(this)">Giá: Thấp đến cao</a></li>
-                                <li><a class="dropdown-item" href="#" onclick="updateSort(this)">Giá: Cao đến thấp</a></li>
-                                <li><a class="dropdown-item" href="#" onclick="updateSort(this)">Bán chạy nhất</a></li>
+                                <li><a class="dropdown-item active" href="#" onclick="handleSort('newest', this)">Mới
+                                        nhất</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="handleSort('price-asc', this)">Giá: Thấp
+                                        đến cao</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="handleSort('price-desc', this)">Giá: Cao
+                                        đến thấp</a></li>
                             </ul>
                         </div>
                     </div>
@@ -180,26 +217,33 @@
                         <div class="col-12 col-sm-6 col-md-4" data-aos="fade-up">
                             <div class="product-item card border-0 h-100 shadow-sm rounded-3">
                                 <div class="product-thumb position-relative overflow-hidden bg-white">
-                                    <span class="badge bg-danger position-absolute top-0 start-0 m-3 z-2 px-3 py-2">-15%</span>
-                                    <img src="assets/Dưỡng da/Bơ rửa mặt & tẩy trang WAUNT Level Up Butter Cleanser.png" 
-                                         class="card-img-top" alt="WAUNT Cleanser"
-                                         onerror="this.src='https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80'">
-                                    
+                                    <span
+                                        class="badge bg-danger position-absolute top-0 start-0 m-3 z-2 px-3 py-2">-15%</span>
+                                    <img src="assets/Dưỡng da/Bơ rửa mặt & tẩy trang WAUNT Level Up Butter Cleanser.png"
+                                        class="card-img-top" alt="WAUNT Cleanser"
+                                        onerror="this.src='https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80'">
+
                                     <div class="product-actions">
-                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn" data-bs-toggle="modal" data-bs-target="#quickViewModal" 
-                                            data-id="1" data-name="Bơ rửa mặt WAUNT" data-price="450.000₫" 
+                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn"
+                                            data-bs-toggle="modal" data-bs-target="#quickViewModal" data-id="1"
+                                            data-name="Bơ rửa mặt WAUNT" data-price="450.000₫"
                                             data-img="assets/Dưỡng da/Bơ rửa mặt & tẩy trang WAUNT Level Up Butter Cleanser.png">
                                             <i class="fa-regular fa-eye"></i>
                                         </button>
-                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i></button>
-                                        <button class="btn btn-white rounded-circle shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i
+                                                class="fa-solid fa-cart-shopping"></i></button>
+                                        <button class="btn btn-white rounded-circle shadow-sm"><i
+                                                class="fa-regular fa-heart"></i></button>
                                     </div>
                                 </div>
                                 <div class="card-body text-center p-3">
                                     <div class="text-muted small mb-1 text-uppercase ls-1">Skincare</div>
-                                    <h5 class="card-title font-serif"><a href="#" class="text-decoration-none text-dark hover-pink">Bơ rửa mặt WAUNT</a></h5>
+                                    <h5 class="card-title font-serif"><a href="#"
+                                            class="text-decoration-none text-dark hover-pink">Bơ rửa mặt WAUNT</a></h5>
                                     <div class="rating text-warning mb-2 small">
-                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star-half-stroke"></i>
                                     </div>
                                     <div class="price">
                                         <span class="text-decoration-line-through text-muted small me-2">530.000₫</span>
@@ -212,25 +256,32 @@
                         <div class="col-12 col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="100">
                             <div class="product-item card border-0 h-100 shadow-sm rounded-3">
                                 <div class="product-thumb position-relative overflow-hidden bg-white">
-                                    <img src="assets/Son lì The One Colour Unlimited Matte Lipstick.png" 
-                                         class="card-img-top" alt="Son The One"
-                                         onerror="this.src='https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500&q=80'">
-                                    
+                                    <img src="assets/Son lì The One Colour Unlimited Matte Lipstick.png"
+                                        class="card-img-top" alt="Son The One"
+                                        onerror="this.src='https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500&q=80'">
+
                                     <div class="product-actions">
-                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn" data-bs-toggle="modal" data-bs-target="#quickViewModal" 
-                                            data-id="2" data-name="Son lì The One Matte" data-price="320.000₫" 
+                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn"
+                                            data-bs-toggle="modal" data-bs-target="#quickViewModal" data-id="2"
+                                            data-name="Son lì The One Matte" data-price="320.000₫"
                                             data-img="assets/Son lì The One Colour Unlimited Matte Lipstick.png">
                                             <i class="fa-regular fa-eye"></i>
                                         </button>
-                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i></button>
-                                        <button class="btn btn-white rounded-circle shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i
+                                                class="fa-solid fa-cart-shopping"></i></button>
+                                        <button class="btn btn-white rounded-circle shadow-sm"><i
+                                                class="fa-regular fa-heart"></i></button>
                                     </div>
                                 </div>
                                 <div class="card-body text-center p-3">
                                     <div class="text-muted small mb-1 text-uppercase ls-1">Makeup</div>
-                                    <h5 class="card-title font-serif"><a href="#" class="text-decoration-none text-dark hover-pink">Son lì The One Matte</a></h5>
+                                    <h5 class="card-title font-serif"><a href="#"
+                                            class="text-decoration-none text-dark hover-pink">Son lì The One Matte</a>
+                                    </h5>
                                     <div class="rating text-warning mb-2 small">
-                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-regular fa-star"></i>
                                     </div>
                                     <div class="price">
                                         <span class="text-decoration-line-through text-muted small me-2">400.000₫</span>
@@ -243,26 +294,34 @@
                         <div class="col-12 col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="200">
                             <div class="product-item card border-0 h-100 shadow-sm rounded-3">
                                 <div class="product-thumb position-relative overflow-hidden bg-white">
-                                    <span class="badge bg-primary position-absolute top-0 start-0 m-3 z-2 px-3 py-2">New</span>
-                                    <img src="assets/Nước hoa nam Eclat Homme Eau de Toilette.png" 
-                                         class="card-img-top" alt="Nước hoa Eclat"
-                                         onerror="this.src='https://images.unsplash.com/photo-1594035910387-fea477942698?w=500&q=80'">
-                                    
+                                    <span
+                                        class="badge bg-primary position-absolute top-0 start-0 m-3 z-2 px-3 py-2">New</span>
+                                    <img src="assets/Nước hoa nam Eclat Homme Eau de Toilette.png" class="card-img-top"
+                                        alt="Nước hoa Eclat"
+                                        onerror="this.src='https://images.unsplash.com/photo-1594035910387-fea477942698?w=500&q=80'">
+
                                     <div class="product-actions">
-                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn" data-bs-toggle="modal" data-bs-target="#quickViewModal" 
-                                            data-id="3" data-name="Nước hoa Eclat Homme" data-price="600.000₫" 
+                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn"
+                                            data-bs-toggle="modal" data-bs-target="#quickViewModal" data-id="3"
+                                            data-name="Nước hoa Eclat Homme" data-price="600.000₫"
                                             data-img="assets/Nước hoa nam Eclat Homme Eau de Toilette.png">
                                             <i class="fa-regular fa-eye"></i>
                                         </button>
-                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i></button>
-                                        <button class="btn btn-white rounded-circle shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i
+                                                class="fa-solid fa-cart-shopping"></i></button>
+                                        <button class="btn btn-white rounded-circle shadow-sm"><i
+                                                class="fa-regular fa-heart"></i></button>
                                     </div>
                                 </div>
                                 <div class="card-body text-center p-3">
                                     <div class="text-muted small mb-1 text-uppercase ls-1">Perfume</div>
-                                    <h5 class="card-title font-serif"><a href="#" class="text-decoration-none text-dark hover-pink">Nước hoa nam Eclat Homme</a></h5>
+                                    <h5 class="card-title font-serif"><a href="#"
+                                            class="text-decoration-none text-dark hover-pink">Nước hoa nam Eclat
+                                            Homme</a></h5>
                                     <div class="rating text-warning mb-2 small">
-                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i>
                                     </div>
                                     <div class="price">
                                         <span class="text-decoration-line-through text-muted small me-2">800.000₫</span>
@@ -275,38 +334,60 @@
                         <div class="col-12 col-sm-6 col-md-4" data-aos="fade-up">
                             <div class="product-item card border-0 h-100 shadow-sm rounded-3">
                                 <div class="product-thumb position-relative overflow-hidden bg-white">
-                                    <img src="assets/Dưỡng da/Kem chống nắng dưỡng da NOVAGE+ ProCeuticals Ultra Light UV-Age Day Shield + SPF 50.png" 
-                                         class="card-img-top" alt="KCN Novage"
-                                         onerror="this.src='https://images.unsplash.com/photo-1556228720-1987df285662?w=500&q=80'">
+                                    <img src="assets/Dưỡng da/Kem chống nắng dưỡng da NOVAGE+ ProCeuticals Ultra Light UV-Age Day Shield + SPF 50.png"
+                                        class="card-img-top" alt="KCN Novage"
+                                        onerror="this.src='https://images.unsplash.com/photo-1556228720-1987df285662?w=500&q=80'">
                                     <div class="product-actions">
-                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-id="4" data-name="Kem chống nắng NOVAGE+" data-price="90.000₫" data-img="assets/Dưỡng da/Kem chống nắng dưỡng da NOVAGE+ ProCeuticals Ultra Light UV-Age Day Shield + SPF 50.png"><i class="fa-regular fa-eye"></i></button>
-                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i></button>
-                                        <button class="btn btn-white rounded-circle shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn"
+                                            data-bs-toggle="modal" data-bs-target="#quickViewModal" data-id="4"
+                                            data-name="Kem chống nắng NOVAGE+" data-price="90.000₫"
+                                            data-img="assets/Dưỡng da/Kem chống nắng dưỡng da NOVAGE+ ProCeuticals Ultra Light UV-Age Day Shield + SPF 50.png"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i
+                                                class="fa-solid fa-cart-shopping"></i></button>
+                                        <button class="btn btn-white rounded-circle shadow-sm"><i
+                                                class="fa-regular fa-heart"></i></button>
                                     </div>
                                 </div>
                                 <div class="card-body text-center p-3">
                                     <div class="text-muted small mb-1 text-uppercase ls-1">Dưỡng da</div>
-                                    <h5 class="card-title font-serif"><a href="#" class="text-decoration-none text-dark hover-pink">Kem chống nắng NOVAGE+</a></h5>
-                                    <div class="rating text-warning mb-2 small"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                    <h5 class="card-title font-serif"><a href="#"
+                                            class="text-decoration-none text-dark hover-pink">Kem chống nắng NOVAGE+</a>
+                                    </h5>
+                                    <div class="rating text-warning mb-2 small"><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i></div>
                                     <div class="price"><span class="fw-bold text-pink fs-6">90.000₫</span></div>
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="col-12 col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="100">
                             <div class="product-item card border-0 h-100 shadow-sm rounded-3">
                                 <div class="product-thumb position-relative overflow-hidden bg-white">
-                                    <img src="assets/Nam/Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam.png" class="card-img-top" alt="North For Men" onerror="this.src='https://images.unsplash.com/photo-1629198688000-71f23e745b6e?w=500&q=80'">
+                                    <img src="assets/Nam/Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam.png"
+                                        class="card-img-top" alt="North For Men"
+                                        onerror="this.src='https://images.unsplash.com/photo-1629198688000-71f23e745b6e?w=500&q=80'">
                                     <div class="product-actions">
-                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-id="5" data-name="Bọt rửa mặt North For Men" data-price="600.000₫" data-img="assets/Nam/Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam.png"><i class="fa-regular fa-eye"></i></button>
-                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i></button>
-                                        <button class="btn btn-white rounded-circle shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn"
+                                            data-bs-toggle="modal" data-bs-target="#quickViewModal" data-id="5"
+                                            data-name="Bọt rửa mặt North For Men" data-price="600.000₫"
+                                            data-img="assets/Nam/Bọt rửa mặt & cạo râu North For Men Subzero 2-in-1 Shaving & Cleansing Foam.png"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i
+                                                class="fa-solid fa-cart-shopping"></i></button>
+                                        <button class="btn btn-white rounded-circle shadow-sm"><i
+                                                class="fa-regular fa-heart"></i></button>
                                     </div>
                                 </div>
                                 <div class="card-body text-center p-3">
                                     <div class="text-muted small mb-1 text-uppercase ls-1">Nam giới</div>
-                                    <h5 class="card-title font-serif"><a href="#" class="text-decoration-none text-dark hover-pink">Bọt rửa mặt North For Men</a></h5>
-                                    <div class="rating text-warning mb-2 small"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                    <h5 class="card-title font-serif"><a href="#"
+                                            class="text-decoration-none text-dark hover-pink">Bọt rửa mặt North For
+                                            Men</a></h5>
+                                    <div class="rating text-warning mb-2 small"><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i></div>
                                     <div class="price"><span class="fw-bold text-pink fs-6">600.000₫</span></div>
                                 </div>
                             </div>
@@ -315,31 +396,45 @@
                         <div class="col-12 col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="200">
                             <div class="product-item card border-0 h-100 shadow-sm rounded-3">
                                 <div class="product-thumb position-relative overflow-hidden bg-white">
-                                    <img src="assets/Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection.png" class="card-img-top" alt="Kem nền" onerror="this.src='https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=500&q=80'">
+                                    <img src="assets/Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection.png"
+                                        class="card-img-top" alt="Kem nền"
+                                        onerror="this.src='https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=500&q=80'">
                                     <div class="product-actions">
-                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-id="6" data-name="Kem nền Giordani Gold" data-price="720.000₫" data-img="assets/Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection.png"><i class="fa-regular fa-eye"></i></button>
-                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i></button>
-                                        <button class="btn btn-white rounded-circle shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                                        <button class="btn btn-white rounded-circle shadow-sm quick-view-btn"
+                                            data-bs-toggle="modal" data-bs-target="#quickViewModal" data-id="6"
+                                            data-name="Kem nền Giordani Gold" data-price="720.000₫"
+                                            data-img="assets/Kem nền dưỡng da Giordani Gold Age Defying Serum Boost Foundation SPF 12 + UVA Protection.png"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="btn btn-pink rounded-circle shadow-sm add-to-cart-btn"><i
+                                                class="fa-solid fa-cart-shopping"></i></button>
+                                        <button class="btn btn-white rounded-circle shadow-sm"><i
+                                                class="fa-regular fa-heart"></i></button>
                                     </div>
                                 </div>
                                 <div class="card-body text-center p-3">
                                     <div class="text-muted small mb-1 text-uppercase ls-1">Trang điểm</div>
-                                    <h5 class="card-title font-serif"><a href="#" class="text-decoration-none text-dark hover-pink">Kem nền Giordani Gold</a></h5>
-                                    <div class="rating text-warning mb-2 small"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                    <h5 class="card-title font-serif"><a href="#"
+                                            class="text-decoration-none text-dark hover-pink">Kem nền Giordani Gold</a>
+                                    </h5>
+                                    <div class="rating text-warning mb-2 small"><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i></div>
                                     <div class="price"><span class="fw-bold text-pink fs-6">720.000₫</span></div>
                                 </div>
                             </div>
                         </div>
 
-                    </div> 
-                    
+                    </div>
+
                     <nav class="mt-5" data-aos="fade-up">
                         <ul class="pagination justify-content-center custom-pagination">
-                            <li class="page-item disabled"><a class="page-link" href="#"><i class="fa-solid fa-chevron-left"></i></a></li>
+                            <li class="page-item disabled"><a class="page-link" href="#"><i
+                                        class="fa-solid fa-chevron-left"></i></a></li>
                             <li class="page-item active"><a class="page-link" href="#">1</a></li>
                             <li class="page-item"><a class="page-link" href="#">2</a></li>
                             <li class="page-item"><a class="page-link" href="#">3</a></li>
-                            <li class="page-item"><a class="page-link" href="#"><i class="fa-solid fa-chevron-right"></i></a></li>
+                            <li class="page-item"><a class="page-link" href="#"><i
+                                        class="fa-solid fa-chevron-right"></i></a></li>
                         </ul>
                     </nav>
                 </div>
@@ -359,16 +454,17 @@
                     <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Tất cả sản phẩm</a></li>
                     <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Chăm sóc da</a></li>
                     <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Trang điểm</a></li>
-                     <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Nước hoa</a></li>
+                    <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Nước hoa</a></li>
                 </ul>
-             </div>
+            </div>
         </div>
     </div>
 
     <div class="footer">
         <div class="container">
             <div class="logo">
-                <img src="assets/logo – Đã sửa.png" alt="Beauty Cosmetics" onerror="this.src='https://via.placeholder.com/100?text=Logo'">
+                <img src="assets/logo – Đã sửa.png" alt="Beauty Cosmetics"
+                    onerror="this.src='https://via.placeholder.com/100?text=Logo'">
             </div>
             <div class="menu">
                 <ul class="d-flex flex-wrap justify-content-center">
@@ -393,7 +489,8 @@
                 <p>© 2025 Beauty Cosmetics | All rights reserved.</p>
             </div>
         </div>
-        <div class="backtop" onclick="window.scrollTo({top: 0, behavior: 'smooth'});"><i class="fa-solid fa-arrow-up-long"></i></div>
+        <div class="backtop" onclick="window.scrollTo({top: 0, behavior: 'smooth'});"><i
+                class="fa-solid fa-arrow-up-long"></i></div>
     </div>
 
     <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
@@ -405,20 +502,26 @@
                 <div class="modal-body pb-5">
                     <div class="row">
                         <div class="col-md-6 d-flex align-items-center justify-content-center bg-light rounded-3">
-                            <img id="qv-img" src="" class="img-fluid p-3" alt="Product Image" style="max-height: 350px;">
+                            <img id="qv-img" src="" class="img-fluid p-3" alt="Product Image"
+                                style="max-height: 350px;">
                         </div>
                         <div class="col-md-6 ps-md-4 mt-3 mt-md-0">
                             <h3 id="qv-name" class="font-playfair fw-bold mb-2"></h3>
                             <div class="text-warning mb-3 small">
-                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
                                 <span class="text-muted ms-2">(15 đánh giá)</span>
                             </div>
                             <h2 id="qv-price" class="text-pink fw-bold mb-3"></h2>
-                            <p class="text-muted small lh-base">Sản phẩm chính hãng từ NK-Beauty. Công thức dịu nhẹ, an toàn cho mọi loại da, mang lại vẻ đẹp tự nhiên và rạng rỡ.</p>
-                            
+                            <p class="text-muted small lh-base">Sản phẩm chính hãng từ NK-Beauty. Công thức dịu nhẹ, an
+                                toàn cho mọi loại da, mang lại vẻ đẹp tự nhiên và rạng rỡ.</p>
+
                             <div class="d-flex gap-2 mt-4">
-                                <input type="number" class="form-control w-25 text-center border-secondary" value="1" min="1">
-                                <button class="btn btn-pink flex-grow-1 shadow-sm"><i class="fa-solid fa-cart-shopping me-2"></i> THÊM VÀO GIỎ</button>
+                                <input type="number" class="form-control w-25 text-center border-secondary" value="1"
+                                    min="1">
+                                <button class="btn btn-pink flex-grow-1 shadow-sm"><i
+                                        class="fa-solid fa-cart-shopping me-2"></i> THÊM VÀO GIỎ</button>
                             </div>
                             <div class="mt-4 pt-3 border-top small text-muted">
                                 <p class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Còn hàng</p>
@@ -432,12 +535,14 @@
     </div>
 
     <div class="toast-container position-fixed bottom-0 end-0 p-3 z-3">
-        <div id="cartToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div id="cartToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive"
+            aria-atomic="true">
             <div class="d-flex">
                 <div class="toast-body">
                     <i class="fa-solid fa-check-circle text-success me-2"></i> Đã thêm vào giỏ hàng!
                 </div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
             </div>
         </div>
     </div>
@@ -445,7 +550,9 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="js/cart.js"></script>
     <script src="js/products.js"></script>
-    
+
 </body>
+
 </html>
